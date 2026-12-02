@@ -10,6 +10,20 @@ Pages as post pages, an index and one RSS 2.0 `feed.xml`.
   `@rightplace/dev-feed`.
 - In the GitHub repository, set Pages to deploy from GitHub Actions.
 
+## Channel
+
+The build writes `channel.json`, the one address RightPlace reads: the name and
+publisher from `channel` in `site.config.json`, the posts feed, and the Applets
+listed in `applets.json` (an array, may be empty):
+
+```json
+[{ "id": "@author/slug", "name": "Name", "repository": "https://github.com/author/slug",
+   "summary": "...", "icon": "icons/slug.png", "homepage": "https://..." }]
+```
+
+`id`, `name` and an https `repository` are required. A bad entry fails the build.
+Listing an Applet only introduces its repository; it installs and certifies nothing.
+
 ## Writing a post
 
 `posts/<slug>.md`; the file name is the slug.

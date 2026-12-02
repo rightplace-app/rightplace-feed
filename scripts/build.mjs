@@ -1,4 +1,5 @@
-// Markdown posts -> static site (_site/) with post pages, an index and feed.xml.
+// Markdown posts -> static site (_site/): post pages, an index, feed.xml and the
+// RightPlace Channel document channel.json.
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -8,6 +9,8 @@ import { Marked } from "marked";
 export const KINDS = ["update", "tip", "release", "dev-log", "security"];
 export const RP_NS = "https://rightplace.app/ns/feed/1";
 const SUMMARY_LENGTH = 300;
+const MAX_APPLETS = 100;
+const APPLET_ID = /^@[^/\s]+\/[^/\s]+$/;
 
 // XML 1.0 forbids most control characters even when escaped.
 const stripControl = (s) => String(s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F￾￿]/g, "");
@@ -154,6 +157,53 @@ ${posts.map(feedItem).join("\n")}
 `;
 }
 
+/** The `items` of applets.json, checked with the rules RightPlace reads them by. */
+function readApplets(root, baseUrl) {
+  const items = JSON.parse(readFileSync(join(root, "applets.json"), "utf8"));
+  if (!Array.isArray(items)) throw new Error("applets.json: expected an array");
+  if (items.length > MAX_APPLETS) throw new Error(`applets.json: at most ${MAX_APPLETS} items`);
+  items.forEach((item, index) => {
+    const fail = (message) => {
+      throw new Error(`applets.json: item ${index + 1}${item?.id ? ` (${item.id})` : ""}: ${message}`);
+    };
+    const text = (key) => typeof item?.[key] === "string" && item[key].trim() !== "";
+    for (const key of ["id", "name", "repository"]) if (!text(key)) fail(`missing ${key}`);
+    if (!APPLET_ID.test(item.id.trim())) fail("id must be @author/slug");
+    for (const key of ["summary", "icon", "homepage"]) {
+      if (item[key] !== undefined && !text(key)) fail(`${key} must be a non-empty string`);
+    }
+    const protocol = (key) => {
+      try {
+        return new URL(item[key], `${baseUrl}/`).protocol;
+      } catch {
+        return fail(`invalid ${key} URL`);
+      }
+    };
+    if (protocol("repository") !== "https:") fail("repository must be https");
+    for (const key of ["icon", "homepage"]) {
+      if (item[key] && !["http:", "https:"].includes(protocol(key))) fail(`${key} must be http or https`);
+    }
+    // A relative icon is a file this site publishes, under icons/.
+    if (item.icon && !/^[a-z][a-z0-9+.-]*:/i.test(item.icon)) {
+      const path = resolve(root, item.icon);
+      if (!path.startsWith(resolve(root, "icons") + sep) || !existsSync(path)) fail(`icon not found under icons/: ${item.icon}`);
+    }
+  });
+  return items;
+}
+
+function channelJson(config, applets) {
+  const document = {
+    rightplace_channel: 1,
+    ...config.channel,
+    sections: [
+      { type: "posts", feed: "feed.xml" },
+      { type: "applets", items: applets },
+    ],
+  };
+  return `${JSON.stringify(document, null, 2)}\n`;
+}
+
 const STYLE =
   "body{font-family:system-ui,sans-serif;line-height:1.6;max-width:42rem;margin:0 auto;padding:2rem 1rem;color-scheme:light dark}img{max-width:100%;height:auto}pre{overflow:auto}";
 
@@ -207,6 +257,8 @@ export function build({ root, outDir = join(root, "_site"), now = new Date() }) 
   const config = JSON.parse(readFileSync(join(root, "site.config.json"), "utf8"));
   config.baseUrl = config.baseUrl.replace(/\/+$/, "");
   const postsDir = join(root, "posts");
+  if (!config.channel?.name?.trim()) throw new Error("site.config.json: channel.name is required");
+  const applets = readApplets(root, config.baseUrl);
   const posts = readdirSync(postsDir)
     .filter((file) => file.endsWith(".md"))
     .map((file) => readPost(postsDir, file, config.baseUrl))
@@ -218,6 +270,9 @@ export function build({ root, outDir = join(root, "_site"), now = new Date() }) 
   if (existsSync(join(postsDir, "assets"))) {
     cpSync(join(postsDir, "assets"), join(outDir, "assets"), { recursive: true });
   }
+  if (existsSync(join(root, "icons"))) {
+    cpSync(join(root, "icons"), join(outDir, "icons"), { recursive: true });
+  }
   for (const post of posts) {
     const dir = join(outDir, "posts", post.slug);
     mkdirSync(dir, { recursive: true });
@@ -225,6 +280,7 @@ export function build({ root, outDir = join(root, "_site"), now = new Date() }) 
   }
   writeFileSync(join(outDir, "index.html"), indexPage(config, posts));
   writeFileSync(join(outDir, "feed.xml"), feedXml(config, posts.slice(0, config.feedLimit ?? 50), now));
+  writeFileSync(join(outDir, "channel.json"), channelJson(config, applets));
   return posts;
 }
 

@@ -1,6 +1,14 @@
 {
   "title": "RightPlace Feed",
   "description": "News, tips and development notes from RightPlace.",
-  "baseUrl": "https://PLACEHOLDER-dev-feed.invalid",
-  "feedLimit": 50
+  "baseUrl": "https://PLACEHOLDER-channel.invalid",
+  "feedLimit": 50,
+  "channel": {
+    "name": "RightPlace",
+    "description": "News and Applets from RightPlace.",
+    "publisher": {
+      "name": "RightPlace",
+      "url": "https://rightplace.app/"
+    }
+  }
 }
