@@ -1,0 +1,6 @@
+{
+  "title": "RightPlace Feed",
+  "description": "News, tips and development notes from RightPlace.",
+  "baseUrl": "https://PLACEHOLDER-dev-feed.invalid",
+  "feedLimit": 50
+}
