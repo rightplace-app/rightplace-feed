@@ -20,15 +20,27 @@ listed in `applets.json` (an array, may be empty).
 `channel.repository` (optional) is `https://github.com/<owner>/<repo>`; its
 GitHub stars are shown as the Channel's followers.
 
-An `applets.json` example:
+An `applets.json` entry:
 
 ```json
-[{ "id": "@author/slug", "name": "Name", "repository": "https://github.com/author/slug",
-   "summary": "...", "icon": "icons/slug.png", "homepage": "https://..." }]
+[{
+  "id": "@author/slug",           "name": "Name",
+  "version": "1.2.0",             "summary": "One line, up to 200 characters",
+  "description": "Plain text, up to 2000 characters",
+  "icon": "icons/slug.png",       "images": ["images/slug-1.png"],
+  "repository": "https://github.com/author/slug",
+  "package": "packages/slug-1.2.0.zip",
+  "homepage": "https://..."
+}]
 ```
 
-`id`, `name` and an https `repository` are required. A bad entry fails the build.
-Listing an Applet only introduces its repository; it installs and certifies nothing.
+`id` and `name` are required, and at least one place to get the Applet from:
+`repository` (a git address, https) or `package` (a package file: a file under
+`packages/` published with this site, or an https address). `icon` is a file
+under `icons/`, `images` (up to 8) are files under `images/`, or http(s)
+addresses. `version` is what this Channel lists, like `1.2.0`. A bad entry
+fails the build. Listing an Applet only points at where it can be obtained; it
+installs, checks and certifies nothing.
 
 ## Writing a post
 

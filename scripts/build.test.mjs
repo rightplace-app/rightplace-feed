@@ -203,9 +203,41 @@ test("writes channel.json with the posts and applets sections", () => {
   assert.ok(existsSync(join(root, "_site/icons/one.png")));
 });
 
+test("publishes an applet's version, description, images and package file", () => {
+  const items = [
+    {
+      id: "@a/two",
+      name: "Two",
+      version: "1.2.0",
+      summary: "S",
+      description: "Long text.",
+      icon: "icons/two.png",
+      images: ["images/two-1.png", "https://cdn.example/two-2.png"],
+      package: "packages/two-1.2.0.zip",
+    },
+  ];
+  const root = site({
+    "applets.json": JSON.stringify(items),
+    "icons/two.png": "png",
+    "images/two-1.png": "png",
+    "packages/two-1.2.0.zip": "zip",
+  });
+  build({ root });
+  assert.deepEqual(JSON.parse(read(root, "channel.json")).sections[1], { type: "applets", items });
+  assert.ok(existsSync(join(root, "_site/images/two-1.png")));
+  assert.ok(existsSync(join(root, "_site/packages/two-1.2.0.zip")));
+});
+
 for (const [message, entry] of [
   ["missing name", { ...applet, name: "" }],
-  ["missing repository", { id: "@a/one", name: "One" }],
+  ["missing repository or package", { id: "@a/one", name: "One" }],
+  ["package must be https", { id: "@a/one", name: "One", package: "http://a.example/one.zip" }],
+  ["package not found", { id: "@a/one", name: "One", package: "packages/none.zip" }],
+  ["version must be", { ...applet, version: "latest" }],
+  ["description is over", { ...applet, description: "x".repeat(2001) }],
+  ["images must be a list", { ...applet, images: "images/a.png" }],
+  ["at most 8 images", { ...applet, images: Array(9).fill("https://a.example/a.png") }],
+  ["image not found", { ...applet, images: ["images/none.png"] }],
   ["id must be", { ...applet, id: "one" }],
   ["repository must be https", { ...applet, repository: "http://github.com/a/one" }],
   ["homepage must be", { ...applet, homepage: "javascript:alert(1)" }],

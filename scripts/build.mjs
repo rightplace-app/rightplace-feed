@@ -13,7 +13,12 @@ const MAX_CATEGORY = 40;
 const MAX_TAGS = 10;
 const MAX_TAG = 30;
 const MAX_APPLETS = 100;
+const MAX_IMAGES = 8;
+const MAX_SUMMARY = 200;
+const MAX_DESCRIPTION = 2000;
+const MAX_VERSION = 40;
 const APPLET_ID = /^@[^/\s]+\/[^/\s]+$/;
+const VERSION = /^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/;
 
 // XML 1.0 forbids most control characters even when escaped.
 const stripControl = (s) => String(s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F￾￿]/g, "");
@@ -207,27 +212,50 @@ function readApplets(root, baseUrl) {
       throw new Error(`applets.json: item ${index + 1}${item?.id ? ` (${item.id})` : ""}: ${message}`);
     };
     const text = (key) => typeof item?.[key] === "string" && item[key].trim() !== "";
-    for (const key of ["id", "name", "repository"]) if (!text(key)) fail(`missing ${key}`);
+    for (const key of ["id", "name"]) if (!text(key)) fail(`missing ${key}`);
     if (!APPLET_ID.test(item.id.trim())) fail("id must be @author/slug");
-    for (const key of ["summary", "icon", "homepage"]) {
+    for (const key of ["summary", "description", "icon", "homepage", "repository", "package", "version"]) {
       if (item[key] !== undefined && !text(key)) fail(`${key} must be a non-empty string`);
     }
-    const protocol = (key) => {
+    if (!item.repository && !item.package) fail("missing repository or package");
+    if (item.summary && [...item.summary.trim()].length > MAX_SUMMARY) fail(`summary is over ${MAX_SUMMARY} characters`);
+    if (item.description && [...item.description.trim()].length > MAX_DESCRIPTION) {
+      fail(`description is over ${MAX_DESCRIPTION} characters`);
+    }
+    if (item.version && (item.version.length > MAX_VERSION || !VERSION.test(item.version.trim()))) {
+      fail("version must be like 1.2.0");
+    }
+    if (item.images !== undefined) {
+      if (!Array.isArray(item.images) || item.images.some((image) => typeof image !== "string" || !image.trim())) {
+        fail("images must be a list of addresses");
+      }
+      if (item.images.length > MAX_IMAGES) fail(`at most ${MAX_IMAGES} images`);
+    }
+    const protocol = (value, key) => {
       try {
-        return new URL(item[key], `${baseUrl}/`).protocol;
+        return new URL(value, `${baseUrl}/`).protocol;
       } catch {
         return fail(`invalid ${key} URL`);
       }
     };
-    if (protocol("repository") !== "https:") fail("repository must be https");
+    for (const key of ["repository", "package"]) {
+      if (item[key] && protocol(item[key], key) !== "https:") fail(`${key} must be https`);
+    }
     for (const key of ["icon", "homepage"]) {
-      if (item[key] && !["http:", "https:"].includes(protocol(key))) fail(`${key} must be http or https`);
+      if (item[key] && !["http:", "https:"].includes(protocol(item[key], key))) fail(`${key} must be http or https`);
     }
-    // A relative icon is a file this site publishes, under icons/.
-    if (item.icon && !/^[a-z][a-z0-9+.-]*:/i.test(item.icon)) {
-      const path = resolve(root, item.icon);
-      if (!path.startsWith(resolve(root, "icons") + sep) || !existsSync(path)) fail(`icon not found under icons/: ${item.icon}`);
+    for (const image of item.images ?? []) {
+      if (!["http:", "https:"].includes(protocol(image, "image"))) fail("images must be http or https");
     }
+    // A relative address is a file this site publishes, under its folder.
+    const published = (value, folder, key) => {
+      if (!value || /^[a-z][a-z0-9+.-]*:/i.test(value)) return;
+      const path = resolve(root, value);
+      if (!path.startsWith(resolve(root, folder) + sep) || !existsSync(path)) fail(`${key} not found under ${folder}/: ${value}`);
+    };
+    published(item.icon, "icons", "icon");
+    published(item.package, "packages", "package");
+    for (const image of item.images ?? []) published(image, "images", "image");
   });
   return items;
 }
@@ -339,8 +367,8 @@ export function build({ root, outDir = join(root, "_site"), now = new Date() }) 
   if (existsSync(join(postsDir, "assets"))) {
     cpSync(join(postsDir, "assets"), join(outDir, "assets"), { recursive: true });
   }
-  if (existsSync(join(root, "icons"))) {
-    cpSync(join(root, "icons"), join(outDir, "icons"), { recursive: true });
+  for (const folder of ["icons", "images", "packages"]) {
+    if (existsSync(join(root, folder))) cpSync(join(root, folder), join(outDir, folder), { recursive: true });
   }
   for (const post of posts) {
     const dir = join(outDir, "posts", post.slug);
