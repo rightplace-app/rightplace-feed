@@ -3,12 +3,39 @@
 Posts are Markdown files in `posts/`. A push to `main` publishes them to GitHub
 Pages as post pages, an index and one RSS 2.0 `feed.xml`.
 
-## Before the first publish
+## Addresses
 
-- `baseUrl` in `site.config.json` is a **placeholder**. Set the real public
-  address, and set the same address (plus `/feed.xml`) in `DEV_FEED_URL` of
-  `@rightplace/dev-feed`.
-- In the GitHub repository, set Pages to deploy from GitHub Actions.
+The Channel's address is `https://rightplace-app.github.io/rightplace-feed/channel.json`,
+published from `github.com/rightplace-app/rightplace-feed` (since 2026-12-04).
+`baseUrl` in `site.config.json` is that address, and RightPlace Core embeds it
+(`RIGHTPLACE_CHANNEL_URL` in `packages/channel`, `BUILTIN_CHANNEL_URL` in
+`channel_cache.rs`).
+
+The former address, `https://wiredwp.github.io/rightplace-feed/channel.json`
+(`github.com/wiredwp/rightplace-feed`), is still read by earlier RightPlace
+builds. GitHub Pages does not redirect, so that repository is kept, never
+transferred, renamed, archived or deleted, and serves the same files:
+
+- Both repositories run `.github/workflows/pages.yml`, and both build the
+  `main` branch of `rightplace-app/rightplace-feed`. Both sites therefore carry
+  the new `baseUrl`, and each writes `source-commit.txt` with the commit it
+  built.
+- A local clone pushes to both repositories at once:
+
+  ```sh
+  git remote set-url origin https://github.com/rightplace-app/rightplace-feed.git
+  git remote set-url --add --push origin https://github.com/rightplace-app/rightplace-feed.git
+  git remote set-url --add --push origin https://github.com/wiredwp/rightplace-feed.git
+  ```
+
+- The former repository also rebuilds hourly and deploys only when
+  `source-commit.txt` differs, so a change pushed only to `rightplace-app`
+  (for example from the GitHub website) reaches it within an hour.
+- GitHub turns off scheduled workflows in a public repository after 60 days
+  without a commit. Pushing to both keeps it active. To check that both sites
+  agree, compare `source-commit.txt` at the two addresses.
+
+In the GitHub repository settings, Pages deploys from GitHub Actions.
 
 ## Channel
 

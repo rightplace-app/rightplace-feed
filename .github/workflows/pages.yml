@@ -1,8 +1,20 @@
 name: Publish feed
 
+# The Channel's address is https://rightplace-app.github.io/rightplace-feed/
+# (github.com/rightplace-app/rightplace-feed). Its former address,
+# https://wiredwp.github.io/rightplace-feed/ (github.com/wiredwp/rightplace-feed),
+# is still read by earlier RightPlace builds and must keep serving the same files.
+# Both repositories run this workflow and both always build the main branch of
+# rightplace-app/rightplace-feed, so the two sites publish identical files.
+# The former repository also rebuilds hourly, so a change pushed only to
+# rightplace-app reaches it within an hour. See README "Addresses".
+
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -13,24 +25,52 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
+env:
+  SOURCE_REPOSITORY: rightplace-app/rightplace-feed
+
 jobs:
   build:
+    # The hourly rebuild is only for the former address.
+    if: github.event_name != 'schedule' || github.repository == 'wiredwp/rightplace-feed'
     runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.compare.outputs.changed }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+        with:
+          repository: ${{ env.SOURCE_REPOSITORY }}
+          ref: main
+      - id: compare
+        name: Skip a scheduled run when the site already has this commit
+        run: |
+          commit="$(git rev-parse HEAD)"
+          live="$(curl -fsS "https://${GITHUB_REPOSITORY_OWNER}.github.io/rightplace-feed/source-commit.txt" || true)"
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$live" = "$commit" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.compare.outputs.changed == 'true'
+        uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
-      - run: node --test
-      - run: node scripts/build.mjs
-      - uses: actions/upload-pages-artifact@v3
+      - if: steps.compare.outputs.changed == 'true'
+        run: npm ci
+      - if: steps.compare.outputs.changed == 'true'
+        run: node --test
+      - if: steps.compare.outputs.changed == 'true'
+        run: |
+          node scripts/build.mjs
+          git rev-parse HEAD > _site/source-commit.txt
+      - if: steps.compare.outputs.changed == 'true'
+        uses: actions/upload-pages-artifact@v3
         with:
           path: _site
 
   deploy:
     needs: build
+    if: needs.build.outputs.changed == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

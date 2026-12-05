@@ -1,7 +1,7 @@
 {
   "title": "RightPlace Feed",
   "description": "News, tips and development notes from RightPlace.",
-  "baseUrl": "https://wiredwp.github.io/rightplace-feed",
+  "baseUrl": "https://rightplace-app.github.io/rightplace-feed",
   "feedLimit": 50,
   "channel": {
     "name": "RightPlace",
@@ -11,6 +11,6 @@
       "url": "https://rightplace.app/"
     },
     "thumbnail": "icons/thumbnail.png",
-    "repository": "https://github.com/wiredwp/rightplace-feed"
+    "repository": "https://github.com/rightplace-app/rightplace-feed"
   }
 }
