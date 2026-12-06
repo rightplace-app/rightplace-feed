@@ -2,7 +2,7 @@
   {
     "id": "@rightplace/rss-feed",
     "name": "RSS Feed",
-    "version": "0.4.3",
+    "version": "0.4.4",
     "summary": "Subscribe to RSS and Atom feeds and read articles inside RightPlace.",
     "description": "Follow the sites you read in one place. Add RSS and Atom feeds to a project, sort them into categories, and read new articles in a clean reader without leaving RightPlace. Mark articles read or starred, tag them, search them, and import or export your feeds as OPML. Feeds refresh on their own in the background.",
     "icon": "icons/rss-feed.webp",
