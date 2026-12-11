@@ -65,8 +65,10 @@ An `applets.json` entry:
 `repository` (a git address, https) or `package` (a package file: a file under
 `packages/` published with this site, or an https address). `icon` is a file
 under `icons/`, `images` (up to 8) are files under `images/`, or http(s)
-addresses. `version` is what this Channel lists, like `1.2.0`. A bad entry
-fails the build. Listing an Applet only points at where it can be obtained; it
+addresses. `version` is what this Channel lists, like `1.2.0`. `kind: "widget"`
+(optional) marks a widget package (`applet.json` `kind: "widget"`): RightPlace
+offers it in Settings → Global widgets and never in Add Applet; leave it out for
+an Applet. A bad entry fails the build. Listing an Applet only points at where it can be obtained; it
 installs, checks and certifies nothing.
 
 ## Writing a post

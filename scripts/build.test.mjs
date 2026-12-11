@@ -242,6 +242,7 @@ for (const [message, entry] of [
   ["repository must be https", { ...applet, repository: "http://github.com/a/one" }],
   ["homepage must be", { ...applet, homepage: "javascript:alert(1)" }],
   ["icon not found", { ...applet, icon: "icons/none.png" }],
+  ["kind must be", { ...applet, kind: "theme" }],
 ]) {
   test(`fails on a bad applet entry: ${message}`, () => {
     const root = site({ "applets.json": JSON.stringify([applet, entry]) });

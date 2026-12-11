@@ -218,6 +218,9 @@ function readApplets(root, baseUrl) {
       if (item[key] !== undefined && !text(key)) fail(`${key} must be a non-empty string`);
     }
     if (!item.repository && !item.package) fail("missing repository or package");
+    // `kind: "widget"` marks a widget package: RightPlace offers it in Settings → Global
+    // widgets, never in Add Applet. Any other value would be dropped by RightPlace.
+    if (item.kind !== undefined && item.kind !== "widget") fail('kind must be "widget" or left out');
     if (item.summary && [...item.summary.trim()].length > MAX_SUMMARY) fail(`summary is over ${MAX_SUMMARY} characters`);
     if (item.description && [...item.description.trim()].length > MAX_DESCRIPTION) {
       fail(`description is over ${MAX_DESCRIPTION} characters`);
