@@ -6,7 +6,18 @@
     "summary": "Subscribe to RSS and Atom feeds and read articles inside RightPlace.",
     "description": "Follow the sites you read in one place. Add RSS and Atom feeds to a project, sort them into categories, and read new articles in a clean reader without leaving RightPlace. Mark articles read or starred, tag them, search them, and import or export your feeds as OPML. Feeds refresh on their own in the background.",
     "icon": "icons/rss-feed.webp",
-    "images": ["images/rss-feed-overview.webp", "images/rss-feed-manage-feeds.webp"],
+    "images": [
+      "images/rss-feed-overview.webp",
+      "images/rss-feed-manage-feeds.webp"
+    ],
     "repository": "https://github.com/rightplace-app/rss-feedrp"
+  },
+  {
+    "id": "@rightplace/cloudflare-core",
+    "name": "Cloudflare",
+    "version": "0.1.0",
+    "summary": "Manage DNS, Workers, storage, tunnels and Zero Trust for a Cloudflare account inside RightPlace.",
+    "description": "Connect a Cloudflare account once in Settings and work with it from your projects. DNS: zones, records, zone settings, cache purge and development mode. Workers: scripts with their settings and secrets, Pages projects and deployments, and Queues. Storage: R2 buckets, D1 databases with a table editor and SQL console, KV namespaces and keys, and Hyperdrive. Tunnels: Cloudflare Tunnels with live connector status, create and delete, and ingress configuration. Zero Trust: Access applications, policies and service tokens. Each part opens as its own Applet and uses the same connection.",
+    "repository": "https://github.com/rightplace-app/cloudflarerp"
   }
 ]
