@@ -15,7 +15,7 @@
   {
     "id": "@rightplace/cloudflare-core",
     "name": "Cloudflare",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "summary": "Manage DNS, Workers, storage, tunnels and Zero Trust for a Cloudflare account inside RightPlace.",
     "description": "Connect a Cloudflare account once in Settings and work with it from your projects. DNS: zones, records, zone settings, cache purge and development mode. Workers: scripts with their settings and secrets, Pages projects and deployments, and Queues. Storage: R2 buckets, D1 databases with a table editor and SQL console, KV namespaces and keys, and Hyperdrive. Tunnels: Cloudflare Tunnels with live connector status, create and delete, and ingress configuration. Zero Trust: Access applications, policies and service tokens. Each part opens as its own Applet and uses the same connection.",
     "repository": "https://github.com/rightplace-app/cloudflarerp"
