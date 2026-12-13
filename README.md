@@ -113,4 +113,4 @@ RightPlace-only fields use the namespace `https://rightplace.app/ns/feed/1`
 
 ## Credits
 
-The Applet icons for Code, Database, Docs, Git, Local Folder, Logs, People and Task are drawn from [Lucide](https://lucide.dev) icons (ISC License, Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT); all other copyright (c) for Lucide are held by Lucide Contributors 2022).
+The Applet icons for Cloudflare, Code, Database, Docs, Git, Local Folder, Logs, People and Task are drawn from [Lucide](https://lucide.dev) icons (ISC License, Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT); all other copyright (c) for Lucide are held by Lucide Contributors 2022).
