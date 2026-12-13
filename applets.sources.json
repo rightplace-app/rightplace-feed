@@ -1,0 +1,56 @@
+[
+  {
+    "repository": "https://github.com/rightplace-app/rss-feedrp",
+    "summary": "Subscribe to RSS and Atom feeds and read articles inside RightPlace.",
+    "description": "Follow the sites you read in one place. Add RSS and Atom feeds to a project, sort them into categories, and read new articles in a clean reader without leaving RightPlace. Mark articles read or starred, tag them, search them, and import or export your feeds as OPML. Feeds refresh on their own in the background.",
+    "images": [
+      "images/rss-feed-overview.webp",
+      "images/rss-feed-manage-feeds.webp"
+    ]
+  },
+  {
+    "repository": "https://github.com/rightplace-app/cloudflarerp",
+    "summary": "Manage DNS, Workers, storage, tunnels and Zero Trust for a Cloudflare account inside RightPlace.",
+    "description": "Connect a Cloudflare account once in Settings and work with it from your projects. DNS: zones, records, zone settings, cache purge and development mode. Workers: scripts with their settings and secrets, Pages projects and deployments, and Queues. Storage: R2 buckets, D1 databases with a table editor and SQL console, KV namespaces and keys, and Hyperdrive. Tunnels: Cloudflare Tunnels with live connector status, create and delete, and ingress configuration. Zero Trust: Access applications, policies and service tokens. Each part opens as its own Applet and uses the same connection."
+  },
+  {
+    "repository": "https://github.com/rightplace-app/coderp",
+    "summary": "Edit source code in a project with a file tree and tabs.",
+    "description": "Open a folder and edit its files in a full code editor with syntax highlighting, a file tree sidebar and several files in tabs."
+  },
+  {
+    "repository": "https://github.com/rightplace-app/databaserp",
+    "summary": "Connect to databases, browse tables and run SQL.",
+    "description": "Connect to MySQL, PostgreSQL, SQLite, Supabase or Cloudflare D1. Browse tables and rows and run SQL queries from a project."
+  },
+  {
+    "repository": "https://github.com/rightplace-app/docsrp",
+    "summary": "Markdown documents, CSV spreadsheets and canvases in one library.",
+    "description": "Create and edit Markdown documents, CSV spreadsheets and multi-page canvases in one library inside a project folder."
+  },
+  {
+    "repository": "https://github.com/rightplace-app/gitrp",
+    "summary": "See status, diffs and history of a Git repository.",
+    "description": "Work with a Git repository from a project: status, diffs, history, branches, commits, push, pull and fetch, and contributors."
+  },
+  {
+    "repository": "https://github.com/rightplace-app/local-folderrp",
+    "summary": "Browse and manage a folder on this computer.",
+    "description": "Add a folder on this computer to a project and browse, open, rename, move and delete its files."
+  },
+  {
+    "repository": "https://github.com/rightplace-app/logsrp",
+    "summary": "View, filter and follow log files.",
+    "description": "Open log files, filter and search them, and follow new lines as they are written."
+  },
+  {
+    "repository": "https://github.com/rightplace-app/peoplerp",
+    "summary": "One directory of people across all projects.",
+    "description": "Keep one account-wide directory of people. Add People to any project to manage the same directory, its lists and links."
+  },
+  {
+    "repository": "https://github.com/rightplace-app/taskrp",
+    "summary": "Tasks and subtasks in a list or Kanban board.",
+    "description": "Organize tasks and subtasks in a list or a Kanban board. Each Task Applet has its own board."
+  }
+]

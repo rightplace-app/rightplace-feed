@@ -5,6 +5,7 @@ import { join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import matter from "gray-matter";
 import { Marked } from "marked";
+import { checkListing } from "./applet-listing.mjs";
 
 export const KINDS = ["update", "tip", "release", "dev-log", "security"];
 export const RP_NS = "https://rightplace.app/ns/feed/1";
@@ -358,6 +359,9 @@ export function build({ root, outDir = join(root, "_site"), now = new Date() }) 
   const postsDir = join(root, "posts");
   if (!config.channel?.name?.trim()) throw new Error("site.config.json: channel.name is required");
   checkChannel(root, config.channel, config.baseUrl);
+  // The Applet list is generated from each repository (npm run sync); a hand edit fails here.
+  const listingProblems = checkListing(root);
+  if (listingProblems.length) throw new Error(`applets.json:\n- ${listingProblems.join("\n- ")}`);
   const applets = readApplets(root, config.baseUrl);
   const posts = readdirSync(postsDir)
     .filter((file) => file.endsWith(".md"))
