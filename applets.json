@@ -26,7 +26,8 @@
     "version": "0.5.0",
     "summary": "Edit source code in a project with a file tree and tabs.",
     "description": "Open a folder and edit its files in a full code editor with syntax highlighting, a file tree sidebar and several files in tabs.",
-    "repository": "https://github.com/rightplace-app/coderp"
+    "repository": "https://github.com/rightplace-app/coderp",
+    "icon": "icons/code.webp"
   },
   {
     "id": "@rightplace/database",
@@ -34,7 +35,8 @@
     "version": "0.3.0",
     "summary": "Connect to databases, browse tables and run SQL.",
     "description": "Connect to MySQL, PostgreSQL, SQLite, Supabase or Cloudflare D1. Browse tables and rows and run SQL queries from a project.",
-    "repository": "https://github.com/rightplace-app/databaserp"
+    "repository": "https://github.com/rightplace-app/databaserp",
+    "icon": "icons/database.webp"
   },
   {
     "id": "@rightplace/docs",
@@ -42,7 +44,8 @@
     "version": "0.11.1",
     "summary": "Markdown documents, CSV spreadsheets and canvases in one library.",
     "description": "Create and edit Markdown documents, CSV spreadsheets and multi-page canvases in one library inside a project folder.",
-    "repository": "https://github.com/rightplace-app/docsrp"
+    "repository": "https://github.com/rightplace-app/docsrp",
+    "icon": "icons/docs.webp"
   },
   {
     "id": "@rightplace/git",
@@ -50,7 +53,8 @@
     "version": "0.3.0",
     "summary": "See status, diffs and history of a Git repository.",
     "description": "Work with a Git repository from a project: status, diffs, history, branches, commits, push, pull and fetch, and contributors.",
-    "repository": "https://github.com/rightplace-app/gitrp"
+    "repository": "https://github.com/rightplace-app/gitrp",
+    "icon": "icons/git.webp"
   },
   {
     "id": "@rightplace/local-folder",
@@ -58,7 +62,8 @@
     "version": "0.3.2",
     "summary": "Browse and manage a folder on this computer.",
     "description": "Add a folder on this computer to a project and browse, open, rename, move and delete its files.",
-    "repository": "https://github.com/rightplace-app/local-folderrp"
+    "repository": "https://github.com/rightplace-app/local-folderrp",
+    "icon": "icons/local-folder.webp"
   },
   {
     "id": "@rightplace/logs",
@@ -66,7 +71,8 @@
     "version": "0.3.0",
     "summary": "View, filter and follow log files.",
     "description": "Open log files, filter and search them, and follow new lines as they are written.",
-    "repository": "https://github.com/rightplace-app/logsrp"
+    "repository": "https://github.com/rightplace-app/logsrp",
+    "icon": "icons/logs.webp"
   },
   {
     "id": "@rightplace/people",
@@ -74,7 +80,8 @@
     "version": "0.16.1",
     "summary": "One directory of people across all projects.",
     "description": "Keep one account-wide directory of people. Add People to any project to manage the same directory, its lists and links.",
-    "repository": "https://github.com/rightplace-app/peoplerp"
+    "repository": "https://github.com/rightplace-app/peoplerp",
+    "icon": "icons/people.webp"
   },
   {
     "id": "@rightplace/task",
@@ -82,6 +89,7 @@
     "version": "0.5.0",
     "summary": "Tasks and subtasks in a list or Kanban board.",
     "description": "Organize tasks and subtasks in a list or a Kanban board. Each Task Applet has its own board.",
-    "repository": "https://github.com/rightplace-app/taskrp"
+    "repository": "https://github.com/rightplace-app/taskrp",
+    "icon": "icons/task.webp"
   }
 ]
