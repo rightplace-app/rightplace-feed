@@ -45,8 +45,8 @@
       "repository": "https://github.com/rightplace-app/docsrp",
       "id": "@rightplace/docs",
       "name": "Docs",
-      "version": "0.11.1",
-      "commit": "e2a35da6f938eaf1b6bb104981738987c4164d7e",
+      "version": "0.13.0",
+      "commit": "2c70858b1617625648fc698e0d793f8badf882d9",
       "icon": "FileText",
       "color": "#3b82f6",
       "iconSha256": "55ee8afdfd2271730b72bbe9cfa31cabe6cc187bdd12732ea01b7991e0c4967d"
@@ -65,8 +65,8 @@
       "repository": "https://github.com/rightplace-app/local-folderrp",
       "id": "@rightplace/local-folder",
       "name": "Local Folder",
-      "version": "0.3.2",
-      "commit": "5567432223cb40168ffaacffdcf63aa896283eee",
+      "version": "0.4.0",
+      "commit": "6d7020a6958c18c3511cb1c83177213ec84cb0dc",
       "icon": "FolderOpen",
       "color": "#f97316",
       "iconSha256": "857dfa19a3fdc09e8c8c9d33b53bb2a90243ca4fe7b10778d0378ec001476d13"

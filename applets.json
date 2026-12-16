@@ -42,7 +42,7 @@
   {
     "id": "@rightplace/docs",
     "name": "Docs",
-    "version": "0.11.1",
+    "version": "0.13.0",
     "summary": "Markdown documents, CSV spreadsheets and canvases in one library.",
     "description": "Create and edit Markdown documents, CSV spreadsheets and multi-page canvases in one library inside a project folder.",
     "icon": "icons/docs.svg",
@@ -60,7 +60,7 @@
   {
     "id": "@rightplace/local-folder",
     "name": "Local Folder",
-    "version": "0.3.2",
+    "version": "0.4.0",
     "summary": "Browse and manage a folder on this computer.",
     "description": "Add a folder on this computer to a project and browse, open, rename, move and delete its files.",
     "icon": "icons/local-folder.svg",
