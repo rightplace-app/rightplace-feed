@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import matter from "gray-matter";
 import { Marked } from "marked";
 import { checkListing } from "./applet-listing.mjs";
+import { copySkills, readSkills } from "./skills.mjs";
 
 export const KINDS = ["update", "tip", "release", "dev-log", "security"];
 export const RP_NS = "https://rightplace.app/ns/feed/1";
@@ -292,13 +293,14 @@ function checkChannel(root, { thumbnail, repository }, baseUrl) {
   }
 }
 
-function channelJson(config, applets) {
+function channelJson(config, applets, skills = []) {
   const document = {
     rightplace_channel: 1,
     ...config.channel,
     sections: [
       { type: "posts", feed: "feed.xml" },
       { type: "applets", items: applets },
+      ...(skills.length ? [{ type: "skills", items: skills }] : []),
     ],
   };
   return `${JSON.stringify(document, null, 2)}\n`;
@@ -363,6 +365,7 @@ export function build({ root, outDir = join(root, "_site"), now = new Date() }) 
   const listingProblems = checkListing(root);
   if (listingProblems.length) throw new Error(`applets.json:\n- ${listingProblems.join("\n- ")}`);
   const applets = readApplets(root, config.baseUrl);
+  const skills = readSkills(root);
   const posts = readdirSync(postsDir)
     .filter((file) => file.endsWith(".md"))
     .map((file) => readPost(postsDir, file, config.baseUrl))
@@ -377,6 +380,7 @@ export function build({ root, outDir = join(root, "_site"), now = new Date() }) 
   for (const folder of ["icons", "images", "packages"]) {
     if (existsSync(join(root, folder))) cpSync(join(root, folder), join(outDir, folder), { recursive: true });
   }
+  copySkills(root, outDir, skills.folders);
   for (const post of posts) {
     const dir = join(outDir, "posts", post.slug);
     mkdirSync(dir, { recursive: true });
@@ -384,7 +388,7 @@ export function build({ root, outDir = join(root, "_site"), now = new Date() }) 
   }
   writeFileSync(join(outDir, "index.html"), indexPage(config, posts));
   writeFileSync(join(outDir, "feed.xml"), feedXml(config, posts.slice(0, config.feedLimit ?? 50), now));
-  writeFileSync(join(outDir, "channel.json"), channelJson(config, applets));
+  writeFileSync(join(outDir, "channel.json"), channelJson(config, applets, skills.items));
   return posts;
 }
 
