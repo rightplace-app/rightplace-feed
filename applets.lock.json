@@ -5,8 +5,8 @@
       "repository": "https://github.com/rightplace-app/rss-feedrp",
       "id": "@rightplace/rss-feed",
       "name": "RSS Feed",
-      "version": "0.4.11",
-      "commit": "b4c8ea050b6203f6674dbbd0baf9d04cef4c0217",
+      "version": "0.6.0",
+      "commit": "b28618d25d7516d024b13e5ee7c69e484c60c6ad",
       "icon": "Rss",
       "color": "#06b6d4",
       "iconSha256": "031a189a47ec6e1f1a9a3c65676d5c0f9b6955d08c3e8b2538890576ef59643b"
