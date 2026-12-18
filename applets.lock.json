@@ -25,8 +25,8 @@
       "repository": "https://github.com/rightplace-app/coderp",
       "id": "@rightplace/code",
       "name": "Code",
-      "version": "0.5.0",
-      "commit": "dc3ff69a9e64d4cacb21e709a9dca59abf437719",
+      "version": "0.6.3",
+      "commit": "fafd51b394c6b0298f7ec0d219fd4e855ca4cca9",
       "icon": "CodeXml",
       "color": "#3b82f6",
       "iconSha256": "79b96cc82f46fdb6f06954bc32302c57be9ac4e11806098928882d85530aa151"
@@ -45,8 +45,8 @@
       "repository": "https://github.com/rightplace-app/docsrp",
       "id": "@rightplace/docs",
       "name": "Docs",
-      "version": "0.13.1",
-      "commit": "82f417f8197ed2378f72d098c5c97132ead21f19",
+      "version": "0.14.5",
+      "commit": "ca044360d7489ebebe8e12bb973af9c3861bc3ce",
       "icon": "FileText",
       "color": "#3b82f6",
       "iconSha256": "55ee8afdfd2271730b72bbe9cfa31cabe6cc187bdd12732ea01b7991e0c4967d"
@@ -65,8 +65,8 @@
       "repository": "https://github.com/rightplace-app/local-folderrp",
       "id": "@rightplace/local-folder",
       "name": "Local Folder",
-      "version": "0.4.0",
-      "commit": "6d7020a6958c18c3511cb1c83177213ec84cb0dc",
+      "version": "0.5.2",
+      "commit": "9946e9d6c4270920fcc73920887e779ca10cdc85",
       "icon": "FolderOpen",
       "color": "#f97316",
       "iconSha256": "857dfa19a3fdc09e8c8c9d33b53bb2a90243ca4fe7b10778d0378ec001476d13"
