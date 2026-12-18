@@ -40,6 +40,15 @@ import "./page.css";
 
 - `ctx.sdk.*` is the whole host surface. Read `.rightplace/sdk/` for the types.
 - `ctx.sdk.compute`: `const t = await ctx.sdk.compute.open("rp.table")` fetches and instantiates once; calls are synchronous. Modules: `rp.table` (`sort`, `sortIndices`, `group`, `aggregate`), `rp.numeric` (`stats`, `sort`, `quantiles`, `histogram`), `rp.text` (`sort`, `compare`, `formatNumber`, `normalize`). A thrown error has `.code`: `not_declared`, `invalid_module`, `compute_trap`, `invalid_input`. Calls run on the main thread; **PENDING** the measured row-count guidance (P2).
+- **Changes made outside the page must show without a reload (required).** An agent or script
+  that calls one of the Applet's write methods (`rprp execute`, MCP, automation, another window)
+  changes data the open page is showing. Core signals every successful `:write` or `:delete`
+  method of this Applet on this Resource through `ctx.sdk.dataChanges`. Every view that shows
+  Applet data re-reads on it: lists and details through `useAppletQuery` (it subscribes for you,
+  see [Refreshed queries](../applet-queries.md)); state the page keeps itself (a file tree, an open
+  editor) with `ctx.sdk.dataChanges?.subscribe(cb)`. The signal also follows the page's own saves
+  and names no item, so compare what you read with what is shown and keep unsaved edits. Check it
+  with the page open: write through `rprp execute` and see the page change without a reload.
 - Do not call Tauri `invoke` and do not log activity from the page.
 - No `fetch` to the web, `window.open`, `alert`, `confirm`, `prompt` or `localStorage`: the page's frame has none of them. Use
   `ctx.sdk.http`, `ctx.openExternal`, `Modal` or `useConfirm`, and Applet State. See [Open in browser](../open-in-browser.md).
