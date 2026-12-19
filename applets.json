@@ -42,7 +42,7 @@
   {
     "id": "@rightplace/docs",
     "name": "Docs",
-    "version": "0.14.9",
+    "version": "0.14.5",
     "summary": "Markdown documents, CSV spreadsheets and canvases in one library.",
     "description": "Create and edit Markdown documents, CSV spreadsheets and multi-page canvases in one library inside a project folder.",
     "icon": "icons/docs.svg",
