@@ -55,8 +55,8 @@
       "repository": "https://github.com/rightplace-app/gitrp",
       "id": "@rightplace/git",
       "name": "Git",
-      "version": "0.3.0",
-      "commit": "dcae52a2b5a908d1115774b834345db8ac6db70e",
+      "version": "0.3.2",
+      "commit": "b2483aa0013711be54547b765547dc3ec2260b18",
       "icon": "GitBranch",
       "color": "#f97316",
       "iconSha256": "43e04496b86b58782fdc369649414de8e156976baa4ecc6be07b902b29fb7409"

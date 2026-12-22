@@ -51,7 +51,7 @@
   {
     "id": "@rightplace/git",
     "name": "Git",
-    "version": "0.3.0",
+    "version": "0.3.2",
     "summary": "See status, diffs and history of a Git repository.",
     "description": "Work with a Git repository from a project: status, diffs, history, branches, commits, push, pull and fetch, and contributors.",
     "icon": "icons/git.svg",
