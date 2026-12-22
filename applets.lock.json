@@ -95,8 +95,8 @@
       "repository": "https://github.com/rightplace-app/taskrp",
       "id": "@rightplace/task",
       "name": "Task",
-      "version": "0.45.0",
-      "commit": "1b76f1a82871108967254ba0b0ef91eb192e370f",
+      "version": "0.46.0",
+      "commit": "5a645ec95db038f6952f473d4e26882ee3326fc5",
       "icon": "GalleryVerticalEnd",
       "color": "#64748b",
       "iconSha256": "01e0a98170f1f1ada5dd8ba63c47f936e921feed9aed1d4a89075465a834cb9a"
