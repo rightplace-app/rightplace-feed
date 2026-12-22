@@ -105,8 +105,8 @@
       "repository": "https://github.com/rightplace-app/agent-chatrp",
       "id": "@rightplace/agent-chat",
       "name": "Agent Chat",
-      "version": "0.7.0",
-      "commit": "18254c7cc7ef5e2e5f03713796a36e159aed3abd",
+      "version": "0.8.0",
+      "commit": "1be1aa76cb83d6adc2fdf3e0db121ee670dcc2a2",
       "icon": "MessagesSquare",
       "color": "#7c3aed",
       "iconSha256": "83013678c86ee1fc2552a07ad21be6faf6871c127cdd5402cfd4e45466b91a34"
