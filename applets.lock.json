@@ -100,6 +100,16 @@
       "icon": "GalleryVerticalEnd",
       "color": "#64748b",
       "iconSha256": "01e0a98170f1f1ada5dd8ba63c47f936e921feed9aed1d4a89075465a834cb9a"
+    },
+    {
+      "repository": "https://github.com/rightplace-app/agent-chatrp",
+      "id": "@rightplace/agent-chat",
+      "name": "Agent Chat",
+      "version": "0.6.0",
+      "commit": "64e322c1a69b3938cd3f34db569b048179dd004b",
+      "icon": "MessagesSquare",
+      "color": "#7c3aed",
+      "iconSha256": "83013678c86ee1fc2552a07ad21be6faf6871c127cdd5402cfd4e45466b91a34"
     }
   ]
 }
