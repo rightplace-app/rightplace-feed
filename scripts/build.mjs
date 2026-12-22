@@ -7,6 +7,7 @@ import matter from "gray-matter";
 import { Marked } from "marked";
 import { checkListing } from "./applet-listing.mjs";
 import { copySkills, readSkills } from "./skills.mjs";
+import { readThemes } from "./themes.mjs";
 
 export const KINDS = ["update", "tip", "release", "dev-log", "security"];
 export const RP_NS = "https://rightplace.app/ns/feed/1";
@@ -293,7 +294,7 @@ function checkChannel(root, { thumbnail, repository }, baseUrl) {
   }
 }
 
-function channelJson(config, applets, skills = []) {
+function channelJson(config, applets, skills = [], themes = []) {
   const document = {
     rightplace_channel: 1,
     ...config.channel,
@@ -301,6 +302,7 @@ function channelJson(config, applets, skills = []) {
       { type: "posts", feed: "feed.xml" },
       { type: "applets", items: applets },
       ...(skills.length ? [{ type: "skills", items: skills }] : []),
+      ...(themes.length ? [{ type: "themes", items: themes }] : []),
     ],
   };
   return `${JSON.stringify(document, null, 2)}\n`;
@@ -366,6 +368,7 @@ export function build({ root, outDir = join(root, "_site"), now = new Date() }) 
   if (listingProblems.length) throw new Error(`applets.json:\n- ${listingProblems.join("\n- ")}`);
   const applets = readApplets(root, config.baseUrl);
   const skills = readSkills(root);
+  const themes = readThemes(root);
   const posts = readdirSync(postsDir)
     .filter((file) => file.endsWith(".md"))
     .map((file) => readPost(postsDir, file, config.baseUrl))
@@ -388,7 +391,7 @@ export function build({ root, outDir = join(root, "_site"), now = new Date() }) 
   }
   writeFileSync(join(outDir, "index.html"), indexPage(config, posts));
   writeFileSync(join(outDir, "feed.xml"), feedXml(config, posts.slice(0, config.feedLimit ?? 50), now));
-  writeFileSync(join(outDir, "channel.json"), channelJson(config, applets, skills.items));
+  writeFileSync(join(outDir, "channel.json"), channelJson(config, applets, skills.items, themes));
   return posts;
 }
 

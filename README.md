@@ -134,3 +134,10 @@ Applets & Channels → Skills.
 `skills/rightplace-applets/` is generated: run
 `node scripts/copy-applet-skill.mjs ../rightplace-project` after changing
 `apps/applet-skill/` there, then build and commit. Do not edit the copy by hand.
+
+## Themes
+
+`themes/<id>.json` is a RightPlace theme as the app exports it (Settings → Theme → Export →
+Save as file). The build puts each one whole into the `themes` section of `channel.json`, and
+RightPlace shows them in Settings → Theme under this Channel's name. The file name is the id
+(lower-case letters, digits, hyphens): keep it when the theme changes. Up to 100 themes.
