@@ -96,7 +96,7 @@
   {
     "id": "@rightplace/agent-chat",
     "name": "Agent Chat",
-    "version": "0.9.0",
+    "version": "0.9.1",
     "summary": "Chat with the coding agents on this computer.",
     "description": "Chat with coding agents such as Claude Code, Codex, OpenCode and Hermes inside a project. Agent Chat uses the agent programs already installed and signed in on this computer; turn them on in Settings > Providers. Mention files with @, use the agent's own / commands, attach images and files, choose its model and mode, and answer its permission requests. Several chats run side by side, and a chat goes on when you close its window. It does not start agents on Windows yet, and it opens in RightPlace only, not in a web browser.",
     "icon": "icons/agent-chat.svg",
