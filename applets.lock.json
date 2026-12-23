@@ -5,8 +5,8 @@
       "repository": "https://github.com/rightplace-app/rss-feedrp",
       "id": "@rightplace/rss-feed",
       "name": "RSS Feed",
-      "version": "0.7.4",
-      "commit": "baed3b40a012f7cc2de564c9bf09016421315915",
+      "version": "0.9.0",
+      "commit": "2a03eb42612191135286505f86496ddb4e722462",
       "icon": "Rss",
       "color": "#06b6d4",
       "iconSha256": "031a189a47ec6e1f1a9a3c65676d5c0f9b6955d08c3e8b2538890576ef59643b"
@@ -45,8 +45,8 @@
       "repository": "https://github.com/rightplace-app/docsrp",
       "id": "@rightplace/docs",
       "name": "Docs",
-      "version": "0.14.5",
-      "commit": "ca044360d7489ebebe8e12bb973af9c3861bc3ce",
+      "version": "0.15.0",
+      "commit": "84852697edbac46e128d55bd5d54c102d988256e",
       "icon": "FileText",
       "color": "#3b82f6",
       "iconSha256": "55ee8afdfd2271730b72bbe9cfa31cabe6cc187bdd12732ea01b7991e0c4967d"
