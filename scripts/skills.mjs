@@ -5,8 +5,10 @@
 // - `skills.json` (optional array) adds skills kept in a GitHub repository
 //   (`repository`, optional `path` and `ref`) and gives an included skill a `title`,
 //   `summary`, `description` or `version` by `name`.
+// - An included skill needs `signature.json`, its author's signature over its name and its other
+//   files (`rprp skill sign skills/<folder>`); RightPlace installs no skill without one.
 // The rules are the ones RightPlace reads the `skills` section by; a break fails the build.
-import { createHash } from "node:crypto";
+import { createHash, createPublicKey, verify } from "node:crypto";
 import { cpSync, existsSync, lstatSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import matter from "gray-matter";
@@ -15,6 +17,7 @@ export const MAX_SKILLS = 50;
 export const MAX_FILES = 200;
 export const MAX_FILE_BYTES = 1024 * 1024;
 export const MAX_SKILL_BYTES = 8 * 1024 * 1024;
+const SIGNATURE = "signature.json";
 const MAX_TEXT = 200;
 const MAX_DESCRIPTION = 2000;
 const NAME = /^[a-z0-9][a-z0-9-]{0,63}$/;
@@ -40,6 +43,40 @@ function filesOf(dir, fail, prefix = "") {
   return out;
 }
 
+const field = (text) => {
+  const bytes = Buffer.from(text);
+  const length = Buffer.alloc(4);
+  length.writeUInt32BE(bytes.length);
+  return Buffer.concat([Buffer.from([1]), length, bytes]);
+};
+
+/** The bytes `rprp skill sign` signs (RightPlace `rp-applet-trust/src/skill.rs`). */
+export function signingMessage(name, files) {
+  const hash = createHash("sha256");
+  for (const file of files.filter((f) => f.path !== SIGNATURE).sort((a, b) => (a.path < b.path ? -1 : 1))) {
+    hash.update(`${file.path}\0${file.sha256}\n`);
+  }
+  return Buffer.concat([Buffer.from("rightplace-skill-v1\0"), field(name), field(`sha256:${hash.digest("hex")}`)]);
+}
+
+function checkSignature(dir, name, files, fail) {
+  const again = `run: rprp skill sign skills/${name}`;
+  if (!files.some((f) => f.path === SIGNATURE)) fail(`not signed; ${again}`);
+  let valid = false;
+  try {
+    const { schema, publicKey, signature } = JSON.parse(readFileSync(join(dir, SIGNATURE), "utf8"));
+    const key = createPublicKey({
+      key: Buffer.concat([Buffer.from("302a300506032b6570032100", "hex"), Buffer.from(publicKey, "base64")]),
+      format: "der",
+      type: "spki",
+    });
+    valid = schema === 1 && verify(null, signingMessage(name, files), key, Buffer.from(signature, "base64"));
+  } catch {
+    valid = false;
+  }
+  if (!valid) fail(`the signature does not match its files; ${again}`);
+}
+
 function included(root, folder) {
   const dir = join(root, "skills", folder);
   const fail = (message) => {
@@ -59,6 +96,7 @@ function included(root, folder) {
     return { path, sha256: createHash("sha256").update(bytes).digest("hex"), size: bytes.length };
   });
   if (total > MAX_SKILL_BYTES) fail(`larger than ${MAX_SKILL_BYTES} bytes`);
+  checkSignature(dir, folder, files, fail);
   return {
     name: folder,
     summary: clip(data.description, MAX_TEXT),

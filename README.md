@@ -133,7 +133,12 @@ Applets & Channels → Skills.
 
 `skills/rightplace-applets/` is generated: run
 `node scripts/copy-applet-skill.mjs ../rightplace-project` after changing
-`apps/applet-skill/` there, then build and commit. Do not edit the copy by hand.
+`apps/applet-skill/` there, then sign it, build and commit. Do not edit the copy by hand.
+
+Every folder here needs `signature.json`, its author's signature: `rprp skill sign
+skills/<name>` writes it with this computer's developer key, again after every change. The
+build stops at a skill that is not signed or was changed afterwards, because RightPlace does
+not install one.
 
 ## Themes
 
