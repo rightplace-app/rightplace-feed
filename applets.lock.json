@@ -110,6 +110,36 @@
       "icon": "MessagesSquare",
       "color": "#7c3aed",
       "iconSha256": "83013678c86ee1fc2552a07ad21be6faf6871c127cdd5402cfd4e45466b91a34"
+    },
+    {
+      "repository": "https://github.com/rightplace-app/browserrp",
+      "id": "@rightplace/browser",
+      "name": "Browser",
+      "version": "0.11.0",
+      "commit": "b03dea1dc8b13346b43931e1c167a97214fffb24",
+      "icon": "Globe",
+      "color": "#0ea5e9",
+      "iconSha256": "29bfe3265823b684f7c385983407a602ec5360a426f7666b7b06e984296e5a21"
+    },
+    {
+      "repository": "https://github.com/rightplace-app/emailrp",
+      "id": "@rightplace/email",
+      "name": "Email",
+      "version": "0.3.12",
+      "commit": "9e50e9f29e6e11704e830dbca083aa2ae85e45b0",
+      "icon": "Mail",
+      "color": "#64748b",
+      "iconSha256": "ba93cea8b98cd545c771aa71d2e1407664f331be68aeaa465e205c35912a887d"
+    },
+    {
+      "repository": "https://github.com/rightplace-app/image-editorrp",
+      "id": "@rightplace/image-editor",
+      "name": "Image Editor",
+      "version": "0.3.4",
+      "commit": "d8f8c492c445605bee66f8d7fa45b9d6a45f04c9",
+      "icon": "Image",
+      "color": "#a855f7",
+      "iconSha256": "1ee45a1c0035af28ddae86bb39782277629a8958d2cdcf04a18a78732c719c19"
     }
   ]
 }

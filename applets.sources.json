@@ -57,5 +57,20 @@
     "repository": "https://github.com/rightplace-app/agent-chatrp",
     "summary": "Chat with the coding agents on this computer.",
     "description": "Chat with coding agents such as Claude Code, Codex, OpenCode and Hermes inside a project. Agent Chat uses the agent programs already installed and signed in on this computer; turn them on in Settings > Providers. Mention files with @, use the agent's own / commands, attach images and files, choose its model and mode, and answer its permission requests. Several chats run side by side, and a chat goes on when you close its window. It does not start agents on Windows yet, and it opens in RightPlace only, not in a web browser."
+  },
+  {
+    "repository": "https://github.com/rightplace-app/browserrp",
+    "summary": "Browse websites inside a project.",
+    "description": "Open websites in a project and keep them there. The tabs of a Browser are saved with it and come back when you open it again. The address box suggests open tabs and pages from your history. Find in page, zoom and bookmarks are not there yet. It opens in RightPlace only, not in a web browser."
+  },
+  {
+    "repository": "https://github.com/rightplace-app/emailrp",
+    "summary": "Read, search and send email inside a project.",
+    "description": "Add one or more email accounts to a project and read them as conversations. Write, reply and save drafts. Search the messages on this computer or on the mail server, tag them, and sort them into people, notifications and newsletters. An account with IMAP and SMTP connects with its password or an app password. Gmail signs in with a Google OAuth client you create yourself."
+  },
+  {
+    "repository": "https://github.com/rightplace-app/image-editorrp",
+    "summary": "Crop, adjust and annotate images in layers.",
+    "description": "Edit the images you keep in a project. Crop, resize, rotate and flip them, and change light, contrast and colour. Sharpen or blur, hide a part behind pixels, and add text, arrows and shapes in layers. Save as PNG, JPG or WebP, or keep the layers in a project file. Agents can make the same edits."
   }
 ]
