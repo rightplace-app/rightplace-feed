@@ -40,8 +40,8 @@
   },
   {
     "repository": "https://github.com/rightplace-app/logsrp",
-    "summary": "View, filter and follow log files.",
-    "description": "Open log files, filter and search them, and follow new lines as they are written."
+    "summary": "Read, search and follow log files, and hear about new errors.",
+    "description": "Open log files and API endpoints and follow new lines as they are written. Search and filter by level and time, and keep a search under a name. See like messages as one group and errors over time, and jump from error to error. Bookmark lines to come back to. Copy an error with the lines around it for your coding agent. Turn on notifications for a log to be told once about each new kind of error while Logs is open."
   },
   {
     "repository": "https://github.com/rightplace-app/peoplerp",
