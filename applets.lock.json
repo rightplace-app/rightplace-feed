@@ -35,8 +35,8 @@
       "repository": "https://github.com/rightplace-app/databaserp",
       "id": "@rightplace/database",
       "name": "Database",
-      "version": "0.3.0",
-      "commit": "3843a60c348d534a19567da2b666afaed9260c70",
+      "version": "0.4.0",
+      "commit": "27b86838cf58818491c90fc496732570f9a97e75",
       "icon": "Database",
       "color": "#22c55e",
       "iconSha256": "f24fca836266506ba41b9166df2b1ba84df88366b4f8930b5f0f5fcbee5ac34c"
