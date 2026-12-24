@@ -66,7 +66,7 @@
   {
     "repository": "https://github.com/rightplace-app/browserrp",
     "summary": "Browse websites inside a project.",
-    "description": "Open websites in a project and keep them there. The tabs of a Browser are saved with it and come back when you open it again. A new tab and the address box show the sites and pages you visited last. Website logins can be saved and filled in; they stay on this computer. Agents can open, list and close tabs, and read a page after you allow it. Find in page, zoom and bookmarks are not there yet. It opens in RightPlace only, not in a web browser."
+    "description": "Open websites in a project and keep them there. The tabs of a Browser are saved with it and come back when you open it again. A new tab and the address box show the sites and pages you visited last. Website logins can be saved and filled in; they stay on this computer. Agents can open, list and close tabs, and read, click and type in a page after you allow it. Find in page, zoom and bookmarks are not there yet. It opens in RightPlace only, not in a web browser."
   },
   {
     "repository": "https://github.com/rightplace-app/emailrp",
