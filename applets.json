@@ -35,7 +35,7 @@
     "name": "Database",
     "version": "0.4.0",
     "summary": "Connect to databases, browse tables and run SQL.",
-    "description": "Connect to MySQL, PostgreSQL, SQLite, Supabase or Cloudflare D1. Browse tables and rows and run SQL queries from a project.",
+    "description": "Connect to Cloudflare D1, PostgreSQL or SQLite. Browse tables and rows and run SQL queries from a project.",
     "icon": "icons/database.svg",
     "repository": "https://github.com/rightplace-app/databaserp"
   },
