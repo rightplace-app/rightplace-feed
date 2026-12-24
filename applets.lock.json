@@ -102,11 +102,21 @@
       "iconSha256": "01e0a98170f1f1ada5dd8ba63c47f936e921feed9aed1d4a89075465a834cb9a"
     },
     {
+      "repository": "https://github.com/rightplace-app/agentrp",
+      "id": "@rightplace/agent",
+      "name": "Agents",
+      "version": "0.1.0",
+      "commit": "d7317f338bedfd879ac27ddb8f6e1c2878651241",
+      "icon": "Bot",
+      "color": "#7c3aed",
+      "iconSha256": "a339867fcd95190fb62aabc50bcd3691a9113e2e8d4d50e64bc849f63d424aea"
+    },
+    {
       "repository": "https://github.com/rightplace-app/agent-chatrp",
       "id": "@rightplace/agent-chat",
       "name": "Agent Chat",
-      "version": "0.9.1",
-      "commit": "4a984c97e4fbe764d517ce76b11b8361d745f298",
+      "version": "0.9.2",
+      "commit": "314609cac7b03f3fbc0a24fc49d37d838f3526ec",
       "icon": "MessagesSquare",
       "color": "#7c3aed",
       "iconSha256": "83013678c86ee1fc2552a07ad21be6faf6871c127cdd5402cfd4e45466b91a34"

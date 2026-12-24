@@ -94,11 +94,20 @@
     "repository": "https://github.com/rightplace-app/taskrp"
   },
   {
+    "id": "@rightplace/agent",
+    "name": "Agents",
+    "version": "0.1.0",
+    "summary": "Agents you make once and call from any chat, and teams of them.",
+    "description": "Make an agent once: a name, a role, instructions, skills and notes, and the provider and model it works with. Then call it from any chat in Agent Chat with @ and its name. A team has a leader and plans: the leader picks the plan that fits, or writes a new one, and its steps run one after another. Your coding agent can make agents and teams for you; RightPlace shows you all of it and asks first. Agents needs Agent Chat, and the agent programs installed and signed in on this computer. It opens in RightPlace only, not in a web browser.",
+    "icon": "icons/agent.svg",
+    "repository": "https://github.com/rightplace-app/agentrp"
+  },
+  {
     "id": "@rightplace/agent-chat",
     "name": "Agent Chat",
-    "version": "0.9.1",
+    "version": "0.9.2",
     "summary": "Chat with the coding agents on this computer.",
-    "description": "Chat with coding agents such as Claude Code, Codex, OpenCode and Hermes inside a project. Agent Chat uses the agent programs already installed and signed in on this computer; turn them on in Settings > Providers. Mention files with @, use the agent's own / commands, attach images and files, choose its model and mode, and answer its permission requests. Several chats run side by side, and a chat goes on when you close its window. It does not start agents on Windows yet, and it opens in RightPlace only, not in a web browser.",
+    "description": "Chat with coding agents such as Claude Code, Codex, OpenCode and Hermes inside a project. Agent Chat uses the agent programs already installed and signed in on this computer; turn them on in Settings > Providers. Mention files with @, use the agent's own / commands, attach images and files, choose its model and mode, and answer its permission requests. Call agents and teams made in Agents with @, or let several of them work on one question in rounds. Several chats run side by side, and a chat goes on when you close its window. It does not start agents on Windows yet, and it opens in RightPlace only, not in a web browser.",
     "icon": "icons/agent-chat.svg",
     "repository": "https://github.com/rightplace-app/agent-chatrp"
   },
