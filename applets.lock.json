@@ -45,8 +45,8 @@
       "repository": "https://github.com/rightplace-app/docsrp",
       "id": "@rightplace/docs",
       "name": "Docs",
-      "version": "0.15.1",
-      "commit": "cda8fd0393c3c24489a24f5e7687191d3be4882b",
+      "version": "0.16.0",
+      "commit": "ef55256401a5acf9612af95b62869d43e51c4d3c",
       "icon": "FileText",
       "color": "#3b82f6",
       "iconSha256": "55ee8afdfd2271730b72bbe9cfa31cabe6cc187bdd12732ea01b7991e0c4967d"
@@ -95,8 +95,8 @@
       "repository": "https://github.com/rightplace-app/taskrp",
       "id": "@rightplace/task",
       "name": "Task",
-      "version": "0.58.0",
-      "commit": "51ea9d9c3f46d2216c8eaeadd20bb533a7d66366",
+      "version": "0.59.0",
+      "commit": "a2c075abff392bc04c152440d7e12f5c7e167a98",
       "icon": "GalleryVerticalEnd",
       "color": "#64748b",
       "iconSha256": "01e0a98170f1f1ada5dd8ba63c47f936e921feed9aed1d4a89075465a834cb9a"
