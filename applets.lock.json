@@ -135,8 +135,8 @@
       "repository": "https://github.com/rightplace-app/emailrp",
       "id": "@rightplace/email",
       "name": "Email",
-      "version": "0.3.12",
-      "commit": "9e50e9f29e6e11704e830dbca083aa2ae85e45b0",
+      "version": "0.3.13",
+      "commit": "57f3637e408c4219e886f3089b6d364962200a2d",
       "icon": "Mail",
       "color": "#64748b",
       "iconSha256": "ba93cea8b98cd545c771aa71d2e1407664f331be68aeaa465e205c35912a887d"

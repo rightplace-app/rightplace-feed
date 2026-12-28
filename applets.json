@@ -123,7 +123,7 @@
   {
     "id": "@rightplace/email",
     "name": "Email",
-    "version": "0.3.12",
+    "version": "0.3.13",
     "summary": "Read, search and send email inside a project.",
     "description": "Add one or more email accounts to a project and read them as conversations. Write, reply and save drafts. Search the messages on this computer or on the mail server, tag them, and sort them into people, notifications and newsletters. An account with IMAP and SMTP connects with its password or an app password. Gmail signs in with a Google OAuth client you create yourself.",
     "icon": "icons/email.svg",
