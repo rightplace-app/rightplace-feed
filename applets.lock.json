@@ -155,8 +155,8 @@
       "repository": "https://github.com/rightplace-app/chatrp",
       "id": "@rightplace/chat",
       "name": "Chat",
-      "version": "0.2.0",
-      "commit": "557d6ff98f0a2493a609f6c12917ffc2454b4fd2",
+      "version": "0.3.0",
+      "commit": "83e3aabffc2f311314cc746fc4c92794272bdac4",
       "icon": "MessagesSquare",
       "color": "#0ea5e9",
       "iconSha256": "d95b7cac3544e52489f35e75bd025ee36c901fc837d967a70b718f5e8bcfe115"

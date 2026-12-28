@@ -141,9 +141,9 @@
   {
     "id": "@rightplace/chat",
     "name": "Chat",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "summary": "Channels, threads and files for the people of a project.",
-    "description": "Talk with the people of a project inside RightPlace. Make channels, reply in threads, react, edit and delete your own messages, and see what is unread. Share a Chat with people of the project as Viewer, Editor or Admin; everybody appears with their RightPlace name and picture. Send files and images: a message shows the name, the size and a small preview, and the file comes to a computer only when somebody presses Download there. Your agents can read and write in a Chat too, under their own name. Sharing and files need RightPlace Sync. This is an early version and its repository is private: to install it, connect a GitHub account that can read the repository in Settings > Git.",
+    "description": "Talk with the people of a project inside RightPlace. Make channels, reply in threads, react with an emoji or a few words, edit and delete your own messages, and see what is unread. New messages show at once, and three moving dots tell you who is typing. Share a Chat with people of the project as Viewer, Editor or Admin; everybody appears with their RightPlace name and picture. Send files and images: a message shows the name, the size and a small preview, and the file comes to a computer only when somebody presses Download there. Your agents can read and write in a Chat too, under their own name. Sharing and files need RightPlace Sync. This is an early version and its repository is private: to install it, connect a GitHub account that can read the repository in Settings > Git.",
     "icon": "icons/chat.svg",
     "repository": "https://github.com/rightplace-app/chatrp"
   }
