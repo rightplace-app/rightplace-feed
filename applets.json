@@ -155,5 +155,14 @@
     "description": "Write instructions and a message once, and ask several AI models that run on this computer. They answer one after another, and you see the answers side by side with the time and memory each took. Keep a test and run it again when you have a new model. Your tests can sync; the answers and their numbers stay on the computer that made them. It uses the text models you downloaded in Settings > AI > Local models. This is an early version. It needs a RightPlace that lets an Applet run your models; an older one shows \"Update RightPlace to run models here.\" Its repository is private: to install it, connect a GitHub account that can read the repository in Settings > Git.",
     "icon": "icons/model-playground.svg",
     "repository": "https://github.com/rightplace-app/model-playgroundrp"
+  },
+  {
+    "id": "@rightplace/avatar-maker",
+    "name": "Avatar Maker",
+    "version": "0.1.0",
+    "summary": "Make round little 3D characters, and give each of your agents a face.",
+    "description": "Choose a shape, colours, a face and things to wear, from hats and glasses to wings and a balloon, or throw the dice for a new character. Drag to turn it, drag an object to move it along the body, and save the picture as PNG or JPEG up to 2048 pixels, with or without a background. Your agents can make, change and export avatars too, without a window open: ask one to make itself a face, and it gets a character of its own as its picture in RightPlace. Every shape is drawn from formulas, so there are no model files to download. This is an early version and its repository is private: to install it, connect a GitHub account that can read the repository in Settings > Git.",
+    "icon": "icons/avatar-maker.svg",
+    "repository": "https://github.com/rightplace-app/avatar-makerrp"
   }
 ]

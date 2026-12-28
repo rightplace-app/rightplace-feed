@@ -170,6 +170,16 @@
       "icon": "FlaskConical",
       "color": "#0d9488",
       "iconSha256": "23a6edb7d60c0845e51b39b777b40b2db93639c6990f5559520c5c2e60c9ffe2"
+    },
+    {
+      "repository": "https://github.com/rightplace-app/avatar-makerrp",
+      "id": "@rightplace/avatar-maker",
+      "name": "Avatar Maker",
+      "version": "0.1.0",
+      "commit": "341d4dd24196cffa1e7ba6e9e32a3d663db65e1f",
+      "icon": "Smile",
+      "color": "#f472b6",
+      "iconSha256": "fbbae8191b813931fb72199bc9d9cd82fa048176714f0e2bfafe2a1cb302387b"
     }
   ]
 }
