@@ -146,5 +146,14 @@
     "description": "Talk with the people of a project inside RightPlace. Make channels, reply in threads, react with an emoji or a few words, edit and delete your own messages, and see what is unread. New messages show at once, and three moving dots tell you who is typing. Share a Chat with people of the project as Viewer, Editor or Admin; everybody appears with their RightPlace name and picture. Send files and images: a message shows the name, the size and a small preview, and the file comes to a computer only when somebody presses Download there. Your agents can read and write in a Chat too, under their own name. Sharing and files need RightPlace Sync. This is an early version and its repository is private: to install it, connect a GitHub account that can read the repository in Settings > Git.",
     "icon": "icons/chat.svg",
     "repository": "https://github.com/rightplace-app/chatrp"
+  },
+  {
+    "id": "@rightplace/model-playground",
+    "name": "Model Playground",
+    "version": "0.1.1",
+    "summary": "Ask several AI models the same thing and compare their answers.",
+    "description": "Write instructions and a message once, and ask several AI models that run on this computer. They answer one after another, and you see the answers side by side with the time and memory each took. Keep a test and run it again when you have a new model. Your tests can sync; the answers and their numbers stay on the computer that made them. It uses the text models you downloaded in Settings > AI > Local models. This is an early version. It needs a RightPlace that lets an Applet run your models; an older one shows \"Update RightPlace to run models here.\" Its repository is private: to install it, connect a GitHub account that can read the repository in Settings > Git.",
+    "icon": "icons/model-playground.svg",
+    "repository": "https://github.com/rightplace-app/model-playgroundrp"
   }
 ]

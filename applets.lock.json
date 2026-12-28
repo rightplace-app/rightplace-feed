@@ -160,6 +160,16 @@
       "icon": "MessagesSquare",
       "color": "#0ea5e9",
       "iconSha256": "d95b7cac3544e52489f35e75bd025ee36c901fc837d967a70b718f5e8bcfe115"
+    },
+    {
+      "repository": "https://github.com/rightplace-app/model-playgroundrp",
+      "id": "@rightplace/model-playground",
+      "name": "Model Playground",
+      "version": "0.1.1",
+      "commit": "0ae13a6aaa7956b8b18c13d3af589024fcb8ee8f",
+      "icon": "FlaskConical",
+      "color": "#0d9488",
+      "iconSha256": "23a6edb7d60c0845e51b39b777b40b2db93639c6990f5559520c5c2e60c9ffe2"
     }
   ]
 }
