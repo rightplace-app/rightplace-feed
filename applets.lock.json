@@ -15,8 +15,8 @@
       "repository": "https://github.com/rightplace-app/cloudflarerp",
       "id": "@rightplace/cloudflare-core",
       "name": "Cloudflare",
-      "version": "0.9.1",
-      "commit": "6980229ea86bb40f2f75738985e05e21f330d35f",
+      "version": "0.10.0",
+      "commit": "ece63d66836a4c0b021c0c3ba80b517d920977e7",
       "icon": "Cloud",
       "color": "#f6821f",
       "iconSha256": "4a03ac6314988825d3042847a281f84a9c12a9c62b040375105111f9558093c9"
