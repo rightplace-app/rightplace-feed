@@ -30,6 +30,7 @@ Read [build-in-app](references/build-in-app.md) for the folder layout, the save-
 
 - `page/index.tsx` exports `mount(container, ctx)`. Use `ctx.sdk.*` from the page; read `.rightplace/sdk/` for the types before guessing an API.
 - Use components from `@rightplace/ui`. No native `<select>`, no hard-coded text sizes, no hover transitions, no monospace font, text opacity at least 0.7.
+- Dialog and form buttons (required): Cancel on the left and never filled, the action last on the right and the only filled button (`destructive` when it deletes). Ask with `useConfirm`, never `window.confirm`. See [Dialogs and their buttons](references/style-guide.md#dialogs-and-their-buttons).
 - Every `<input>` and `<textarea>` gets `autoComplete="off" autoCorrect="off" autoCapitalize="off" spellCheck={false}`.
 - Tag each list row or card with `data-rp-id`, `data-rp-type` and `data-rp-label`.
 - Never edit `.rightplace/sdk/` or `dist/`, never reach outside the folder, never approve a folder or enter a password for the user.

@@ -38,7 +38,7 @@ const FILES = [
   ...readdirSync(join(source, "skills/build-in-app/references")).map((file) => [
     `skills/build-in-app/references/${file}`,
     `references/build-in-app/${file}`,
-    [["../../../references/", "../"]],
+    [["../../../references/", "../"], ["../../author-seed-spreadsheet/references/", "../"]],
   ]),
 ];
 

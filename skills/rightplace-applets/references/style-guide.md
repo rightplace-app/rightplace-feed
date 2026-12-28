@@ -14,6 +14,64 @@ Use the current Core shell as the visual reference for an Applet. For Core Table
 
 Core's iframe receives public `--rp-*` theme variables. Map them to the shared components' semantic variables at the **isolated frame root**, since dialogs, select menus and resize handles can be portaled outside the Applet subtree. Seed's `prepare-table.mjs` generates base and utility CSS for that document. In a trusted mount sharing Core's document, use Core's existing base and utilities and load only scoped Applet rules. A global reset, generated utility sheet or root theme override in a shared document can alter neighboring Applets.
 
+## Dialogs and their buttons
+
+Required in every Applet. Every dialog, approval, notice, form and inline edit row uses one layout, the same as RightPlace itself:
+
+```text
+[ Side action ]                    [ Cancel ]  [ Second way ]  [[ Action ]]
+  ghost, optional                   outline     outline, opt.    filled, last
+```
+
+| Place | Button | Look |
+| --- | --- | --- |
+| Far left (optional) | A side action: Details, Choose file, Reset | `variant="ghost"` |
+| Left | The way out: Cancel, Back, Not now, Deny | `variant="outline"` or `"ghost"`, never filled |
+| Middle (optional) | A second way to go on: Always allow | `variant="outline"` |
+| Right, always last | The action: Save, Delete, Allow | The only filled button: no `variant`, or `variant="destructive"` when it deletes or cannot be undone |
+
+```tsx
+<Modal.Footer>
+  <Button variant="outline" size="lg" className="flex-1" onClick={onClose}>Cancel</Button>
+  <Button size="lg" className="flex-1" onClick={save}>Save</Button>
+</Modal.Footer>
+```
+
+- `<Button>` without a `variant` is filled, so Cancel always needs one.
+- A form with a single button (Add, Save) has it on the right as well: `<div className="flex justify-end">`.
+- Name the action with its verb ("Delete record"), not "OK" or "Yes".
+- An approval (something asks for permission) keeps the places. Build it with `Modal` and put `autoFocus` on the way out, so Enter refuses. Among several allowing buttons, the filled one gives the least:
+
+```tsx
+<Modal.Footer>
+  <Button variant="outline" autoFocus onClick={deny}>Deny</Button>
+  <Button variant="outline" onClick={allowAlways}>Always allow</Button>
+  <Button onClick={allowOnce}>Allow once</Button>
+</Modal.Footer>
+```
+
+- Two equal choices (Keep mine / Use theirs) are both `outline`. A dialog that only informs has one Close, last on the right. Buttons stacked at full width put the action on top and the way out at the bottom.
+- Ask a plain question with `useConfirm` (`variant: "danger"` to delete). It already has this layout. It puts the focus on the action, so Enter confirms: do not use it for approvals. For a third answer ("Close without saving") use `useConfirmChoice` with `alternateLabel`.
+
+```tsx
+const confirm = useConfirm();
+if (await confirm({ title: "Delete record?", description: "This cannot be undone.", confirmLabel: "Delete", variant: "danger" })) remove();
+```
+
+- A dialog follows the theme only when it is built from `useConfirm` or `Modal` and theme colours (`primary`, `destructive`, `card`, `popover`, `border` and their `-foreground` pairs). Do not use `window.confirm`, `alert` or `prompt`, a hand-made overlay, a fixed colour such as `bg-blue-500` or `#fff`, or a forced `dark` class. Check it in a dark and a light theme.
+
+Before a page counts as done, look at every dialog and form in it:
+
+| Wrong | Right |
+| --- | --- |
+| `<Button onClick={onClose}>Cancel</Button>` (filled) | `<Button variant="outline" onClick={onClose}>Cancel</Button>` |
+| Save, then Cancel | Cancel, then Save |
+| Cancel and Save both filled | Only Save filled |
+| Add on the left under a form | Add on the right |
+| Delete in the normal colour | `variant="destructive"`, or `variant: "danger"` in `useConfirm` |
+| `window.confirm("Delete?")` | `await confirm({ title: "Delete record?", confirmLabel: "Delete", variant: "danger", … })` |
+| `className="bg-red-500 text-white"` | `variant="destructive"` |
+
 ## The Core Table surface
 
 | Region | What belongs here | Reference |

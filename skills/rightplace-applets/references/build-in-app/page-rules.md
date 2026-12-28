@@ -66,6 +66,8 @@ Every element that renders a discrete entity (row, card, message, record) carrie
 ## UI rules
 
 - Use `@rightplace/ui`: `Modal` + `Modal.Header`, `Button`, `Input`, `Textarea`, `Select*`, `Switch`, `Badge`.
+- Dialog buttons: Cancel left and never filled (`variant="outline"`), the action last on the right and the only filled one. See the style guide's
+  [Dialogs and their buttons](../style-guide.md#dialogs-and-their-buttons).
 - No native `<select>` / `<option>`.
 - No `text-xs`, `text-sm`, `text-[11px]` on body text; let the default size apply.
 - No opacity below `0.7` on text or interactive elements.
