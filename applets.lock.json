@@ -105,8 +105,8 @@
       "repository": "https://github.com/rightplace-app/agentrp",
       "id": "@rightplace/agent",
       "name": "Agents",
-      "version": "0.2.0",
-      "commit": "b139a401c30d63d714525b348764327cb12c3317",
+      "version": "0.3.0",
+      "commit": "8f56ba1c7b39f4b9193b29d255bca9b1c07885f1",
       "icon": "Bot",
       "color": "#7c3aed",
       "iconSha256": "a339867fcd95190fb62aabc50bcd3691a9113e2e8d4d50e64bc849f63d424aea"
