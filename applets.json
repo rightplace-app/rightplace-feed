@@ -1,5 +1,68 @@
 [
   {
+    "id": "@rightplace/docs",
+    "name": "Docs",
+    "version": "0.17.0",
+    "summary": "Markdown documents, CSV spreadsheets and canvases in one library.",
+    "description": "Create and edit Markdown documents, CSV spreadsheets and multi-page canvases in one library inside a project folder.",
+    "icon": "icons/docs.svg",
+    "repository": "https://github.com/rightplace-app/docsrp"
+  },
+  {
+    "id": "@rightplace/task",
+    "name": "Task",
+    "version": "0.62.0",
+    "summary": "Tasks and subtasks in a list or Kanban board.",
+    "description": "Organize tasks and subtasks in a list or a Kanban board. Each Task Applet has its own board.",
+    "icon": "icons/task.svg",
+    "repository": "https://github.com/rightplace-app/taskrp"
+  },
+  {
+    "id": "@rightplace/browser",
+    "name": "Browser",
+    "version": "0.18.0",
+    "summary": "Browse websites inside a project.",
+    "description": "Open websites in a project and keep them there. The tabs of a Browser are saved with it and come back when you open it again. A new tab and the address box show the sites and pages you visited last. Website logins can be saved and filled in; they stay on this computer. Agents can open, list and close tabs, and read, click and type in a page after you allow it. Find in page, zoom and bookmarks are not there yet. It opens in RightPlace only, not in a web browser.",
+    "icon": "icons/browser.svg",
+    "repository": "https://github.com/rightplace-app/browserrp"
+  },
+  {
+    "id": "@rightplace/email",
+    "name": "Email",
+    "version": "0.3.14",
+    "summary": "Read, search and send email inside a project.",
+    "description": "Add one or more email accounts to a project and read them as conversations. Write, reply and save drafts. Search the messages on this computer or on the mail server, tag them, and sort them into people, notifications and newsletters. An account with IMAP and SMTP connects with its password or an app password. Gmail signs in with a Google OAuth client you create yourself.",
+    "icon": "icons/email.svg",
+    "repository": "https://github.com/rightplace-app/emailrp"
+  },
+  {
+    "id": "@rightplace/database",
+    "name": "Database",
+    "version": "0.4.0",
+    "summary": "Connect to databases, browse tables and run SQL.",
+    "description": "Connect to Cloudflare D1, PostgreSQL or SQLite. Browse tables and rows and run SQL queries from a project.",
+    "icon": "icons/database.svg",
+    "repository": "https://github.com/rightplace-app/databaserp"
+  },
+  {
+    "id": "@rightplace/image-editor",
+    "name": "Image Editor",
+    "version": "0.3.5",
+    "summary": "Crop, adjust and annotate images in layers.",
+    "description": "Edit the images you keep in a project. Crop, resize, rotate and flip them, and change light, contrast and colour. Sharpen or blur, hide a part behind pixels, and add text, arrows and shapes in layers. Save as PNG, JPG or WebP, or keep the layers in a project file. Agents can make the same edits.",
+    "icon": "icons/image-editor.svg",
+    "repository": "https://github.com/rightplace-app/image-editorrp"
+  },
+  {
+    "id": "@rightplace/code",
+    "name": "Code",
+    "version": "0.6.3",
+    "summary": "Edit source code in a project with a file tree and tabs.",
+    "description": "Open a folder and edit its files in a full code editor with syntax highlighting, a file tree sidebar and several files in tabs.",
+    "icon": "icons/code.svg",
+    "repository": "https://github.com/rightplace-app/coderp"
+  },
+  {
     "id": "@rightplace/rss-feed",
     "name": "RSS Feed",
     "version": "0.10.0",
@@ -20,33 +83,6 @@
     "description": "Connect a Cloudflare account once in Settings and work with it from your projects. Overview: a dashboard of website traffic, failing websites, Workers, R2 and D1 that you arrange, and more dashboards of your own, each with filters. DNS: zones, records, zone settings, cache purge and development mode. Workers: scripts with their settings and secrets, Pages projects and deployments, and Queues. Storage: R2 buckets, D1 databases with a table editor and SQL console, KV namespaces and keys, and Hyperdrive. Tunnels: Cloudflare Tunnels with live connector status, create and delete, and ingress configuration. Zero Trust: Access applications, policies and service tokens. Each part opens as its own Applet and uses the same connection.",
     "icon": "icons/cloudflare-core.svg",
     "repository": "https://github.com/rightplace-app/cloudflarerp"
-  },
-  {
-    "id": "@rightplace/code",
-    "name": "Code",
-    "version": "0.6.3",
-    "summary": "Edit source code in a project with a file tree and tabs.",
-    "description": "Open a folder and edit its files in a full code editor with syntax highlighting, a file tree sidebar and several files in tabs.",
-    "icon": "icons/code.svg",
-    "repository": "https://github.com/rightplace-app/coderp"
-  },
-  {
-    "id": "@rightplace/database",
-    "name": "Database",
-    "version": "0.4.0",
-    "summary": "Connect to databases, browse tables and run SQL.",
-    "description": "Connect to Cloudflare D1, PostgreSQL or SQLite. Browse tables and rows and run SQL queries from a project.",
-    "icon": "icons/database.svg",
-    "repository": "https://github.com/rightplace-app/databaserp"
-  },
-  {
-    "id": "@rightplace/docs",
-    "name": "Docs",
-    "version": "0.17.0",
-    "summary": "Markdown documents, CSV spreadsheets and canvases in one library.",
-    "description": "Create and edit Markdown documents, CSV spreadsheets and multi-page canvases in one library inside a project folder.",
-    "icon": "icons/docs.svg",
-    "repository": "https://github.com/rightplace-app/docsrp"
   },
   {
     "id": "@rightplace/git",
@@ -85,15 +121,6 @@
     "repository": "https://github.com/rightplace-app/peoplerp"
   },
   {
-    "id": "@rightplace/task",
-    "name": "Task",
-    "version": "0.62.0",
-    "summary": "Tasks and subtasks in a list or Kanban board.",
-    "description": "Organize tasks and subtasks in a list or a Kanban board. Each Task Applet has its own board.",
-    "icon": "icons/task.svg",
-    "repository": "https://github.com/rightplace-app/taskrp"
-  },
-  {
     "id": "@rightplace/agent",
     "name": "Agents",
     "version": "0.3.0",
@@ -110,33 +137,6 @@
     "description": "Chat with coding agents such as Claude Code, Codex, OpenCode and Hermes inside a project. Agent Chat uses the agent programs already installed and signed in on this computer; turn them on in Settings > Providers. Mention files with @, use the agent's own / commands, attach images and files, choose its model and mode, and answer its permission requests. Call agents and teams made in Agents with @, or let several of them work on one question in rounds. Several chats run side by side, and a chat goes on when you close its window. It does not start agents on Windows yet, and it opens in RightPlace only, not in a web browser.",
     "icon": "icons/agent-chat.svg",
     "repository": "https://github.com/rightplace-app/agent-chatrp"
-  },
-  {
-    "id": "@rightplace/browser",
-    "name": "Browser",
-    "version": "0.18.0",
-    "summary": "Browse websites inside a project.",
-    "description": "Open websites in a project and keep them there. The tabs of a Browser are saved with it and come back when you open it again. A new tab and the address box show the sites and pages you visited last. Website logins can be saved and filled in; they stay on this computer. Agents can open, list and close tabs, and read, click and type in a page after you allow it. Find in page, zoom and bookmarks are not there yet. It opens in RightPlace only, not in a web browser.",
-    "icon": "icons/browser.svg",
-    "repository": "https://github.com/rightplace-app/browserrp"
-  },
-  {
-    "id": "@rightplace/email",
-    "name": "Email",
-    "version": "0.3.14",
-    "summary": "Read, search and send email inside a project.",
-    "description": "Add one or more email accounts to a project and read them as conversations. Write, reply and save drafts. Search the messages on this computer or on the mail server, tag them, and sort them into people, notifications and newsletters. An account with IMAP and SMTP connects with its password or an app password. Gmail signs in with a Google OAuth client you create yourself.",
-    "icon": "icons/email.svg",
-    "repository": "https://github.com/rightplace-app/emailrp"
-  },
-  {
-    "id": "@rightplace/image-editor",
-    "name": "Image Editor",
-    "version": "0.3.5",
-    "summary": "Crop, adjust and annotate images in layers.",
-    "description": "Edit the images you keep in a project. Crop, resize, rotate and flip them, and change light, contrast and colour. Sharpen or blur, hide a part behind pixels, and add text, arrows and shapes in layers. Save as PNG, JPG or WebP, or keep the layers in a project file. Agents can make the same edits.",
-    "icon": "icons/image-editor.svg",
-    "repository": "https://github.com/rightplace-app/image-editorrp"
   },
   {
     "id": "@rightplace/chat",
