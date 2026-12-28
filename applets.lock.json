@@ -5,8 +5,8 @@
       "repository": "https://github.com/rightplace-app/rss-feedrp",
       "id": "@rightplace/rss-feed",
       "name": "RSS Feed",
-      "version": "0.9.0",
-      "commit": "2a03eb42612191135286505f86496ddb4e722462",
+      "version": "0.10.0",
+      "commit": "01f44bf33197e2a6af007ee63915e8561eff9e97",
       "icon": "Rss",
       "color": "#06b6d4",
       "iconSha256": "031a189a47ec6e1f1a9a3c65676d5c0f9b6955d08c3e8b2538890576ef59643b"
@@ -105,8 +105,8 @@
       "repository": "https://github.com/rightplace-app/agentrp",
       "id": "@rightplace/agent",
       "name": "Agents",
-      "version": "0.1.0",
-      "commit": "d7317f338bedfd879ac27ddb8f6e1c2878651241",
+      "version": "0.2.0",
+      "commit": "b139a401c30d63d714525b348764327cb12c3317",
       "icon": "Bot",
       "color": "#7c3aed",
       "iconSha256": "a339867fcd95190fb62aabc50bcd3691a9113e2e8d4d50e64bc849f63d424aea"
