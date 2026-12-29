@@ -164,5 +164,14 @@
     "description": "Choose a shape, colours, a face and things to wear, from hats and glasses to wings and a balloon, or throw the dice for a new character. Drag to turn it, drag an object to move it along the body, and save the picture as PNG or JPEG up to 2048 pixels, with or without a background. Your agents can make, change and export avatars too, without a window open: ask one to make itself a face, and it gets a character of its own as its picture in RightPlace. Every shape is drawn from formulas, so there are no model files to download. This is an early version and its repository is private: to install it, connect a GitHub account that can read the repository in Settings > Git.",
     "icon": "icons/avatar-maker.svg",
     "repository": "https://github.com/rightplace-app/avatar-makerrp"
+  },
+  {
+    "id": "@wiredwp.com/wp-core",
+    "name": "WordPress",
+    "version": "1.6.4",
+    "summary": "Manage your WordPress sites from RightPlace.",
+    "description": "Connect your WordPress sites through the RightPlace plugin and work on them from one place: posts, pages, media, comments, users, menus, plugins and themes, WooCommerce products and orders, files, the database and updates. The all-sites view shows every site with its versions and waiting updates. Agents can do the same work through the Applet's tools and skills. Each site needs the RightPlace plugin, and each computer connects to it once. Its repository is private: to install it, connect a GitHub account that can read the repository in Settings > Git.",
+    "icon": "icons/wp-core.svg",
+    "repository": "https://github.com/wiredwp/wordpressrp"
   }
 ]
