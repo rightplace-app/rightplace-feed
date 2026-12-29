@@ -165,8 +165,8 @@
       "repository": "https://github.com/rightplace-app/model-playgroundrp",
       "id": "@rightplace/model-playground",
       "name": "Model Playground",
-      "version": "0.1.1",
-      "commit": "0ae13a6aaa7956b8b18c13d3af589024fcb8ee8f",
+      "version": "0.2.0",
+      "commit": "74f54df8f7b79627d76417acf7d274f5dd4df4a8",
       "icon": "FlaskConical",
       "color": "#0d9488",
       "iconSha256": "23a6edb7d60c0845e51b39b777b40b2db93639c6990f5559520c5c2e60c9ffe2"

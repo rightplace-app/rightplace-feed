@@ -85,8 +85,8 @@
   },
   {
     "repository": "https://github.com/rightplace-app/model-playgroundrp",
-    "summary": "Ask several AI models the same thing and compare their answers.",
-    "description": "Write instructions and a message once, and ask several AI models that run on this computer. They answer one after another, and you see the answers side by side with the time and memory each took. Keep a test and run it again when you have a new model. Your tests can sync; the answers and their numbers stay on the computer that made them. It uses the text models you downloaded in Settings > AI > Local models. This is an early version. It needs a RightPlace that lets an Applet run your models; an older one shows \"Update RightPlace to run models here.\" Its repository is private: to install it, connect a GitHub account that can read the repository in Settings > Git."
+    "summary": "Ask several AI models the same thing and compare their answers or pictures.",
+    "description": "Write a message once and ask several AI models that run on this computer, or have image models draw the same description. They work one after another, and you see the answers or pictures side by side with the time and memory each took. You can stop one at any moment and keep what it had written. Your agents can make a text test, run it and read the answers; the open page shows them as they come. Your tests can sync; the answers, the pictures and their numbers stay on the computer that made them. It uses the models you downloaded in Settings > AI > Local models. This is an early version. It needs a RightPlace that lets an Applet run your models; an older one shows \"Update RightPlace to run models here.\" Its repository is private: to install it, connect a GitHub account that can read the repository in Settings > Git."
   },
   {
     "repository": "https://github.com/rightplace-app/avatar-makerrp",
