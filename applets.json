@@ -65,7 +65,7 @@
   {
     "id": "@rightplace/image-editor",
     "name": "Image Editor",
-    "version": "0.3.5",
+    "version": "0.3.6",
     "summary": "Crop, adjust and annotate images in layers.",
     "description": "Edit the images you keep in a project. Crop, resize, rotate and flip them, and change light, contrast and colour. Sharpen or blur, hide a part behind pixels, and add text, arrows and shapes in layers. Save as PNG, JPG or WebP, or keep the layers in a project file. Agents can make the same edits.",
     "icon": "icons/image-editor.svg",

@@ -75,8 +75,8 @@
       "repository": "https://github.com/rightplace-app/image-editorrp",
       "id": "@rightplace/image-editor",
       "name": "Image Editor",
-      "version": "0.3.5",
-      "commit": "b09883cfa9f6c1ffc2797aad46bf15da9d404c11",
+      "version": "0.3.6",
+      "commit": "5c173bf01a3e35a169d580414727fc3d36740da4",
       "icon": "Image",
       "color": "#a855f7",
       "iconSha256": "1ee45a1c0035af28ddae86bb39782277629a8958d2cdcf04a18a78732c719c19"
