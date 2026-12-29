@@ -13,6 +13,8 @@ Source: design.md sections 5.4, 5.5, 8, 11; repository UI rules 5 to 15 and 32.
 | Any other bare package | Must be installed with `rprp app add <name>[@version]` (page only). Else `page_unknown_import`. |
 | A package from a git URL, tarball or file path | Refused: `dep_source_not_allowed` |
 
+The page is one file, so what a package brings along is loaded every time the page opens. When a large package comes only through another one and the page never uses it, say so in `page/package.json`: `"browser": { "<package>": false }`. The build then puts an empty module in its place, for the package and every file of it. Test what you use of the other package afterwards.
+
 The build has no network. Install is a separate step that runs only on `rprp app add|remove` or when `page/package.json` and `page/bun.lock` changed. Install scripts never run; a package that needs one is not supported. Limits (proposed, PENDING P0): installed size 300 MiB, page bundle 8 MiB, install time 120 s.
 
 ## Styling
@@ -62,6 +64,28 @@ Every element that renders a discrete entity (row, card, message, record) carrie
 ```
 
 `data-rp-id`, `data-rp-type` (lowercase, dot-namespaced) and `data-rp-label` are required. Put them on the element with the meaningful bounding box, not on inner cells. Skip toolbars, headers and empty states.
+
+## Right-click menus
+
+- Right-clicking selected text shows RightPlace's text menu (Cut, Copy, Search in App, Paste) by itself. Do not build your own copy menu.
+- A page that shows its own right-click menu calls `e.preventDefault()` and puts the text items first, so the two menus become one:
+
+```tsx
+import { ContextMenu, type ContextMenuState } from "@rightplace/ui";
+
+const separator = { label: "", separator: true, onAction: () => {} };
+
+onContextMenu={(e) => {
+  e.preventDefault();
+  const text = ctx.textMenu?.items(e.nativeEvent) ?? []; // nothing selected: Paste in a field, else []
+  const own = [{ label: "Rename", onAction: rename }];
+  setMenu({ x: e.clientX, y: e.clientY, items: text.length ? [...text, separator, ...own] : own });
+}}
+```
+
+- Render the menu with `ContextMenu` from `@rightplace/ui`, never a custom floating `div`.
+- A "Copy context" item always has its own icon (brackets around a target dot), never lucide's `Copy` or `Target`. The component to copy into the page is in [Handing a context to an agent](../hand-context-to-agents.md#the-icon).
+- Only when the page must keep the browser's own right-click behavior, set `"frontend": { "textMenu": false }` in `applet.json`. `ctx.textMenu.items` still works there.
 
 ## UI rules
 

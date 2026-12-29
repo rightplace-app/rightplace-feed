@@ -24,7 +24,7 @@ The From scratch starter is page-only. Backend files are not required until the 
 2. Save the changes. The open Workshop builds them and updates the Applet; inspect its diagnostics if a build fails.
 3. Fix the reported cause and save again. A failed build preserves the last working generation. After Stop, reopen the Applet to build and show saved changes.
 
-Diagnostics identify the code, file, line, message and hint when available. Bun strips page types, so a page typo may appear as a bundle or runtime error. On macOS arm64, RightPlace manages the Rust toolchain for the shipped backend template; manual installation, PATH configuration and compiler selection are not required.
+Diagnostics identify the code, file, line, message and hint when available. Bun strips page types, so a page typo may appear as a bundle or runtime error. On macOS arm64 and Linux x86_64, RightPlace manages the Rust toolchain for the shipped backend template; manual installation, PATH configuration and compiler selection are not required.
 
 The `rprp app build`, `rprp app status`, `rprp app list`, `rprp app add <pkg>[@version]` and `rprp app remove <pkg>` operator commands remain available where supported. A manual build is not the normal save-driven Workshop loop.
 
@@ -37,6 +37,7 @@ See [page-rules](build-in-app/page-rules.md) for the full list. Short form:
 - Styling: `@rightplace/ui`, theme variables and your own imported CSS. Utility classes are not guaranteed.
 - Use `ctx.sdk.*` directly from the page. Heavy table, numeric and text work: `ctx.sdk.compute` (`await ctx.sdk.compute.open("rp.table")`, then synchronous calls).
 - Tag every list row, card or record with `data-rp-id`, `data-rp-type`, `data-rp-label` (rule 32).
+- Right-click: RightPlace shows its text menu on selected text by itself. A page with its own menu calls `preventDefault()` and puts `ctx.textMenu?.items(e.nativeEvent) ?? []` first ([page rules](build-in-app/page-rules.md#right-click-menus)). `frontend.textMenu: false` in `applet.json` turns the automatic menu off.
 - UI rules: components from `@rightplace/ui`; no native `<select>`; no hardcoded text sizes; no transitions on hover; no monospace; opacity at least 0.7 on text; every input has `autoComplete="off" autoCorrect="off" autoCapitalize="off" spellCheck={false}`.
 
 ## Widgets
@@ -45,7 +46,9 @@ A folder made with Create Global Widget (Settings → Global widgets) is a widge
 `applet.json` has `"kind": "widget"` and one `widgetPanels` entry with `"global": true`.
 
 - It shows in the right panel on every tab; Settings → Global widgets turns it on or off.
-- In the panel `ctx.tabPath` is `panel/<panel id>`. Keep the page narrow (300 to 400 pixels).
+- In the panel `ctx.tabPath` is `panel/<panel id>`. The panel is 180 to 450 pixels wide.
+- An Applet with a page of its own can have a widget as well, without `kind`: one `widgetPanels` entry. That, picking a Resource,
+  following changes, menus and windows: [Global widget](global-widget.md).
 - Keep `kind` and the global panel. To know what the user has open, declare `focus:read` and read
   `ctx.sdk.focus` (ids only).
 

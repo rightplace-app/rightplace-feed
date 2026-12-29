@@ -7,6 +7,7 @@ Use this reference whenever an Applet needs to remember interface state. It desc
 | Value | Use | Why |
 | --- | --- | --- |
 | Selected view or tab, scroll offset, expanded groups, selection, small UI preferences | Applet State | Local JSON snapshot restored when the Applet remounts or reopens |
+| A small value that several pages or windows show at once: a setting, everything a global widget saves | `useSharedSetting` (API.md 6.1.y) | Each `set` shows in every open page of the Applet, in every window |
 | A short-lived spinner, hover state, temporary modal, or an unsaved interaction that should reset | React state or a non-persisted atom | No durable recovery is needed |
 | User-created records, document content, or large data | The Applet's declared data storage (`projectDb` or filesystem as appropriate) | Applet State is a bounded UI snapshot, not the data source of truth |
 | Parsed data reused only during the current process | Applet Data Cache | This cache is RAM-only and has a different lifecycle |

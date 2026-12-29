@@ -20,8 +20,9 @@ Availability: macOS. The person turns it on once in Settings, Browser, "Open in 
 
 ## Which Applets open
 
-Every Applet opens, except one that declares a scope starting with `local_folder:` or `terminal:` (in `scopes` or in a
-method's `permission`). Those scopes are the computer itself: any folder, or a terminal. Such an Applet is listed in the
+Every Applet opens, except one that declares a scope starting with `local_folder:`, `terminal:` or `agents:` (in `scopes`
+or in a method's `permission`). Those scopes are the computer itself: any folder, a terminal, or coding agents that run
+programs. Such an Applet is listed in the
 browser but not opened, and the page says to use RightPlace Core. Declaring one of these scopes only to call another
 Applet's methods closes your Applet too.
 
@@ -52,6 +53,8 @@ Use the SDK's sidebar and footer instead of drawing your own: you get the right 
 | `openResource`, `openTab`, `openAppletTool` | a tab in RightPlace | the same browser tab moves to that page |
 | `openProject` | the project's page | the browser's Home |
 | `ctx.openExternal`, `browser.open` | the default browser | a new browser tab; http, https and mailto only |
+| `rag` | the Applet's search store | refused |
+| `models` | the AI models on this computer | refused |
 | `clipboard` | RightPlace reads and writes it | the browser's clipboard, which may ask the person |
 | `focus`, `listOpenTabs` | what is open in the window | only this page |
 | `project.*` files from a page (`ctx.sdk.projectFs`) | the whole project | only this Resource's own folder |
@@ -83,7 +86,9 @@ The rules follow the call. A method the browser starts, the methods and jobs it 
 the backend all keep the same limits. A job that was started goes on after the tab closes, with the same limits. A schedule
 registered in RightPlace keeps running normally.
 
-A page cannot call another Applet's methods. Call them from your own backend method.
+A page calls its own Applet's methods and those of its family: the head Applet and its members in one package, as in
+RightPlace. The method runs with the grants of the Applet that owns it. A page cannot call any other Applet's methods. Call
+them from your own backend method.
 
 ## Files
 
@@ -172,6 +177,8 @@ Your page runs in its own sandboxed frame, as in RightPlace.
 
 - A page opened for a Resource is at `/app/<resource id>/<tab path>`; one opened without a Resource is at
   `/global/<Applet id>`. What follows the id is `ctx.tabPath`.
+- A family member's page for the head's Resource is at `/app/<resource id>/<member Applet id>/<tab path>`. Open it as in
+  RightPlace, with `openResource({ resourceId, tabPath: "/tab/applet/<member Applet id>/<resource id>/<tab path>" })`.
 - To give a place in your Applet its own address, open it with
   `ctx.sdk.workspaces.openResource({ resourceId, tabPath })` (scope `places:write`) and draw that place from `ctx.tabPath`. Reload, Back and a copied
   address then return to it. Keep smaller things, such as a filter or the scroll position, in Applet State.

@@ -17,13 +17,21 @@ const source = join(project, "apps/applet-skill");
 const target = join(here, "../skills/rightplace-applets");
 
 const REFERENCES = [
+  "agents-and-avatars.md",
   "applet-queries.md",
   "applet-settings-sections.md",
   "applet-state.md",
   "browser-optimization.md",
+  "data-types.md",
   "debug-applet-state.md",
+  "global-widget.md",
+  "hand-context-to-agents.md",
+  "left-sidebar.md",
   "open-in-browser.md",
+  "people-and-avatars.md",
   "performance-and-lifecycle.md",
+  "permissions.md",
+  "pictures-small-first.md",
   "secrets.md",
   "tools-and-resources.md",
   "view-lifetime-and-cache.md",

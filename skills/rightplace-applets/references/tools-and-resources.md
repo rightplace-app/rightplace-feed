@@ -41,6 +41,23 @@ The icon and color in the tool list are the Applet's `icon` and `color`.
 - The page starts with nothing chosen. Show an empty or first-use state the user can act on
   (a field to type in, a picker), not an error about a missing Resource.
 
+## Save as resource
+
+An Applet with both `resourceTypes` and `availableAsUtil` lets a person keep what they have open in a tool: "Save as
+resource" in the tab's menu opens the Add window for the Applet's first type, and the tab becomes that Resource. RightPlace
+does this; the page only says what is open, as the seed its own Resource page already reads with `takeSeed()`:
+
+```ts
+if (openedAs === "tool") {
+  // Again on each change; null when there is nothing to keep. JSON up to 64 KiB. An older RightPlace rejects.
+  void ctx.sdk.workspaces?.keepSession?.({ urls: tabs.map((tab) => tab.url), active }).catch(() => {});
+}
+```
+
+- Where something needs a Resource (notes, sharing, sync), say so in one sentence and offer a button **Save as resource**
+  that calls `ctx.sdk.workspaces.saveAsResource?.()` in its click. Show the button only once a `keepSession` was accepted.
+- Hand over what the person sees (open pages, the folder, the filter), never a password or a token.
+
 ## In the page
 
 ```ts
