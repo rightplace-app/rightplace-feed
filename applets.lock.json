@@ -180,16 +180,6 @@
       "icon": "Smile",
       "color": "#f472b6",
       "iconSha256": "fbbae8191b813931fb72199bc9d9cd82fa048176714f0e2bfafe2a1cb302387b"
-    },
-    {
-      "repository": "https://github.com/wiredwp/wordpressrp",
-      "id": "@wiredwp.com/wp-core",
-      "name": "WordPress",
-      "version": "1.6.4",
-      "commit": "99d8ac0794c607667172155e0e57f8f4bcecf82b",
-      "icon": "Globe",
-      "color": "#21759b",
-      "iconSha256": "7ec0da583a45bc6eb5c7f403594aee44da06386bc5204f36a2ba6c7569816d93"
     }
   ]
 }
