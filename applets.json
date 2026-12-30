@@ -20,7 +20,7 @@
   {
     "id": "@rightplace/task",
     "name": "Task",
-    "version": "0.65.0",
+    "version": "0.66.0",
     "summary": "Tasks and subtasks in a list or Kanban board.",
     "description": "Organize tasks and subtasks in a list or a Kanban board. Each Task Applet has its own board.",
     "icon": "icons/task.svg",
