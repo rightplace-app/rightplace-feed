@@ -65,7 +65,7 @@
   {
     "id": "@rightplace/image-editor",
     "name": "Image Editor",
-    "version": "0.3.6",
+    "version": "0.3.7",
     "summary": "Crop, adjust and annotate images in layers.",
     "description": "Edit the images you keep in a project. Crop, resize, rotate and flip them, and change light, contrast and colour. Sharpen or blur, hide a part behind pixels, and add text, arrows and shapes in layers. Save as PNG, JPG or WebP, or keep the layers in a project file. Agents can make the same edits.",
     "icon": "icons/image-editor.svg",
@@ -105,7 +105,7 @@
   {
     "id": "@rightplace/local-folder",
     "name": "Local Folder",
-    "version": "0.5.2",
+    "version": "0.7.1",
     "summary": "Browse and manage a folder on this computer.",
     "description": "Add a folder on this computer to a project and browse, open, rename, move and delete its files.",
     "icon": "icons/local-folder.svg",
