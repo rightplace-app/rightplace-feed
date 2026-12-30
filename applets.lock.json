@@ -15,8 +15,8 @@
       "repository": "https://github.com/rightplace-app/docsrp",
       "id": "@rightplace/docs",
       "name": "Docs",
-      "version": "0.17.0",
-      "commit": "79322559b1a5613dc9d20bc666186f14199430e6",
+      "version": "0.18.0",
+      "commit": "30bbbb383bf04405173ac3bc6c945f4550e9c681",
       "icon": "FileText",
       "color": "#3b82f6",
       "iconSha256": "55ee8afdfd2271730b72bbe9cfa31cabe6cc187bdd12732ea01b7991e0c4967d"
