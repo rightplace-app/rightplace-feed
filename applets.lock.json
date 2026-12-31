@@ -35,8 +35,8 @@
       "repository": "https://github.com/rightplace-app/browserrp",
       "id": "@rightplace/browser",
       "name": "Browser",
-      "version": "0.29.0",
-      "commit": "ecd6e7154205273baa84b21bfc75db6f0107b400",
+      "version": "0.30.0",
+      "commit": "cac1b723975d71daa6c45366cedf76906b98ded0",
       "icon": "Globe",
       "color": "#0ea5e9",
       "iconSha256": "29bfe3265823b684f7c385983407a602ec5360a426f7666b7b06e984296e5a21"
