@@ -185,8 +185,8 @@
       "repository": "https://github.com/rightplace-app/workflowrp",
       "id": "@rightplace/workflow",
       "name": "Workflow",
-      "version": "0.2.0",
-      "commit": "036b6126faf2cc1b3f757490a72079f75602eed0",
+      "version": "0.3.0",
+      "commit": "f854c9453530ade4db2fcd6f8e07da8d73121145",
       "icon": "Workflow",
       "color": "#f59e0b",
       "iconSha256": "8289560e81f1a91f9f1ccd76a9e8d1ed3189442ee92a7e4988d72e3d742d3ff1"
