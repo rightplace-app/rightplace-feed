@@ -56,7 +56,7 @@
   {
     "id": "@rightplace/code",
     "name": "Code",
-    "version": "0.6.3",
+    "version": "0.7.0",
     "summary": "Edit source code in a project with a file tree and tabs.",
     "description": "Open a folder and edit its files in a full code editor with syntax highlighting, a file tree sidebar and several files in tabs.",
     "icon": "icons/code.svg",
@@ -105,7 +105,7 @@
   {
     "id": "@rightplace/local-folder",
     "name": "Local Folder",
-    "version": "0.7.1",
+    "version": "0.8.0",
     "summary": "Browse and manage a folder on this computer.",
     "description": "Add a folder on this computer to a project and browse, open, rename, move and delete its files.",
     "icon": "icons/local-folder.svg",
