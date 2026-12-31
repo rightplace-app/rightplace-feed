@@ -180,6 +180,16 @@
       "icon": "Smile",
       "color": "#f472b6",
       "iconSha256": "fbbae8191b813931fb72199bc9d9cd82fa048176714f0e2bfafe2a1cb302387b"
+    },
+    {
+      "repository": "https://github.com/rightplace-app/workflowrp",
+      "id": "@rightplace/workflow",
+      "name": "Workflow",
+      "version": "0.2.0",
+      "commit": "036b6126faf2cc1b3f757490a72079f75602eed0",
+      "icon": "Workflow",
+      "color": "#f59e0b",
+      "iconSha256": "8289560e81f1a91f9f1ccd76a9e8d1ed3189442ee92a7e4988d72e3d742d3ff1"
     }
   ]
 }
