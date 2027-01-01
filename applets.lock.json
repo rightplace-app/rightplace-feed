@@ -96,7 +96,7 @@
       "id": "@rightplace/cloudflare-core",
       "name": "Cloudflare",
       "version": "0.13.0",
-      "commit": "a135c994f4c38f99ae057b1b52b3fd4f7675667b",
+      "commit": "0f5a26a0bb567bff39468f4d5d364a62028cd6a1",
       "icon": "Cloud",
       "color": "#f6821f",
       "iconSha256": "4a03ac6314988825d3042847a281f84a9c12a9c62b040375105111f9558093c9"
@@ -186,7 +186,7 @@
       "id": "@rightplace/workflow",
       "name": "Workflow",
       "version": "0.5.0",
-      "commit": "1a938704a084eeba6160901aa97d82d79404cff1",
+      "commit": "96d0b61a9e9003fc364aec829d547cee3f85dc6e",
       "icon": "Workflow",
       "color": "#f59e0b",
       "iconSha256": "8289560e81f1a91f9f1ccd76a9e8d1ed3189442ee92a7e4988d72e3d742d3ff1"
